@@ -23,7 +23,7 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
 * **1:00pm** - National Earth System Prediction Capability (ESPC) Update - McCarren
 * **1:45pm** - ESMF Project Plan 2020-2025 - review of approved changes
 * **2:00pm** - Technical Updates from ESMF team members
-  * **2:00pm** - Regridding/MOAB integration (Oehmke)
+  * **2:00pm** - ESMF regridding update (Oehmke)
   * **2:20pm** - Asynchronous I/O and NUOPC (Theurich)
   * **2:40pm** - NUOPC in LIS/WRF-Hydro coupled data assimilation; NOAA UFS Hurricane (Rosen)
 * **3:00pm** - _Break_
