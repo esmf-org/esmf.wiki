@@ -19,6 +19,7 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
   * User support metrics
   * Financial report
 * **10:15am** - _Break_
+* **10:30am** - _Team report: Responsiveness and Cross-agency Interaction - Async I/O (Theurich)_
 * **10:30am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024
 * **12:00pm** - _Lunch_
 * **1:00pm** - National Earth System Prediction Capability (ESPC) Update - McCarren
