@@ -10,7 +10,7 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
 
 * **8:30am** - Coffee/tea/pastries
 * **9:00am** - Welcome and introductions
-* **9:15am** - State of ESMF and financials
+* **9:15am** - State of ESMF and financials (Dunlap)
   * Overview of ESMF and the NUOPC Layer and applications
   * Team members and roles
   * Update on major agency applications and milestones
@@ -20,7 +20,7 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
   * Financial report
 * **10:15am** - _Break_
 * **10:30am** - _Team report: Responsiveness and Cross-agency Interaction - Async I/O (Theurich)_
-* **11:00am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024
+* **11:00am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024 (Dunlap)
 * **12:00pm** - _Lunch_
 * **1:00pm**  - _Team report: Working with Applications - Land/hydro coupled DA and Hurricane system (Rosen)_
 * **1:30pm** - National Earth System Prediction Capability (ESPC) Update (McCarren)
