@@ -6,7 +6,7 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
 
 * **Remote connection**:  A remote connection option will be provided for participants who cannot be on site.  Details to follow.
 
-## Agenda
+## Agenda (Eastern timezone)
 
 * **8:30am** - Coffee/tea/pastries
 * **9:00am** - Welcome and introductions
@@ -20,13 +20,11 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
   * Financial report
 * **10:15am** - _Break_
 * **10:30am** - _Team report: Responsiveness and Cross-agency Interaction - Async I/O (Theurich)_
-* **10:30am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024
+* **11:00am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024
 * **12:00pm** - _Lunch_
-* **1:00pm** - National Earth System Prediction Capability (ESPC) Update - McCarren
-* **1:45pm** - ESMF Project Plan 2020-2025 - review of approved changes
-* **2:00pm** - Technical Updates from ESMF team members
-  * **2:00pm** - ESMF regridding update (Oehmke)
-  * **2:20pm** - Asynchronous I/O and NUOPC (Theurich)
-  * **2:40pm** - NUOPC in LIS/WRF-Hydro coupled data assimilation; NOAA UFS Hurricane (Rosen)
-* **3:00pm** - _Break_
-* **3:15pm** - Conclusion
+* **1:00pm**  - _Team report: Working with Applications - Land/hydro coupled DA and Hurricane system (Rosen)_
+* **1:30pm** - National Earth System Prediction Capability (ESPC) Update (McCarren)
+* **2:15pm** - ESMF Project Plan 2020-2025 - review of approved changes (Dunlap)
+* **2:45pm** - _Team report: ESMF Regridding (Oehmke)_
+* **3:15pm** - _Break_
+* **3:30pm** - Q&A and Conclusions
