@@ -30,7 +30,7 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
 * **11:00am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024 (Dunlap)
 * **12:00pm** - _Lunch_
 * **1:00pm**  - _Application Reports: Land/hydro coupled DA and Hurricane system (Rosen)_
-* **1:30pm** - National Earth System Prediction Capability (ESPC) Update (McCarren)
+* **1:30pm** - National Earth System Prediction Capability (ESPC) Update (McCarren) ([slides](https://docs.google.com/presentation/d/1gDBZxGgSOEzR1r2TDOl84afLV1SvPCCTYS8Fow6ihG0/edit?usp=sharing))
 * **2:15pm** - ESMF Project Plan 2020-2025 - review of approved changes (Dunlap)
 * **2:45pm** - _ESMF Regridding Update (Oehmke)_
 * **3:15pm** - _Break_
