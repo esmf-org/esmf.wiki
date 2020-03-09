@@ -32,6 +32,6 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
 * **1:00pm**  - _Application Reports: Land/hydro coupled DA and Hurricane system (Rosen)_
 * **1:30pm** - National Earth System Prediction Capability (ESPC) Update (McCarren) ([slides](https://docs.google.com/presentation/d/1gDBZxGgSOEzR1r2TDOl84afLV1SvPCCTYS8Fow6ihG0/edit?usp=sharing))
 * **2:15pm** - ESMF Project Plan 2020-2025 - review of approved changes (Dunlap)
-* **2:45pm** - _ESMF Regridding Update (Oehmke)_
+* **2:45pm** - _ESMF Regridding Update (Oehmke)_ ([slides](https://docs.google.com/presentation/d/1z7R1-4owPK0SDR1HdyQ8GxFo1cjkfltImpw3JzPQLds/edit?usp=sharing))
 * **3:15pm** - _Break_
 * **3:30pm** - Q&A and Conclusions
