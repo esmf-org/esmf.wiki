@@ -19,11 +19,11 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
 * **9:00am** - Welcome and introductions
 * **9:15am** - State of ESMF and financials (Dunlap)
   * Overview of ESMF and the NUOPC Layer and applications
-  * Team members and roles
   * Update on major agency applications and milestones
   * ESMF 8.0 release - October 2019
   * ESMF 8.1 development (priorities from Change Review Board)
   * User support metrics
+  * Team members and roles
   * Financial report
 * **10:15am** - _Break_
 * **10:30am** - _Working with Partners: Recent Optimizations for Asynchronous I/O (Theurich)_ ([slides](https://docs.google.com/presentation/d/1Na5QirLm3m40t195ASe0j2Hgs0N_TC0O1HtB2HBb-5w/edit?usp=sharing))
