@@ -27,7 +27,7 @@ The 2020 Joint ESMF Executive Board / Interagency Working Group meeting will be 
   * Financial report
 * **10:15am** - _Break_
 * **10:30am** - _Working with Partners: Recent Optimizations for Asynchronous I/O (Theurich)_ ([slides](https://docs.google.com/presentation/d/1Na5QirLm3m40t195ASe0j2Hgs0N_TC0O1HtB2HBb-5w/edit?usp=sharing))
-* **11:00am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024 (Dunlap)
+* **11:00am** - Presentation and discussion of draft ESMF Strategic Plan - 2021-2024 (Dunlap) ([draft](https://docs.google.com/document/d/1OHavDlasyjnZaIZQh0IdpJoA4m0vrYRmVZz6yJYOYPw/edit?ts=5e4dd0ee#))
 * **12:00pm** - _Lunch_
 * **1:00pm**  - _Application Reports: Land/hydro coupled DA and Hurricane system (Rosen)_ ([slides](https://docs.google.com/presentation/d/1Cpl4ps12gD8F7XQXpBfSOnxD88-hIb7Tz4l1eJ7KNVA/edit?usp=sharing))
 * **1:30pm** - National Earth System Prediction Capability (ESPC) Update (McCarren) ([slides](https://docs.google.com/presentation/d/1gDBZxGgSOEzR1r2TDOl84afLV1SvPCCTYS8Fow6ihG0/edit?usp=sharing))
