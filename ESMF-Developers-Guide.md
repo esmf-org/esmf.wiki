@@ -19,7 +19,10 @@ Testing levels provide a way to easily communicate how extensively a particular 
   </tr>
   <tr>
     <td>1</td>
-    <td>Local branch testing in the developer's environment.</td>
+    <td>
+       PASS if local branch testing in the developer's environment using `make check` reports no errors. 
+       (Assumes unit and/or system tests have been implemented capturing the new features or fix.)
+    </td>
   </tr>
 </table>
 
