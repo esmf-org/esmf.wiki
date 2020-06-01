@@ -19,7 +19,7 @@ Testing levels provide a way to easily communicate how extensively a particular 
   </tr>
   <tr>
     <td>1</td>
-    <td></td>
+    <td>Local branch testing in the developer's environment.</td>
   </tr>
 </table>
 
