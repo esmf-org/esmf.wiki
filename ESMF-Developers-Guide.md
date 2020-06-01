@@ -1,5 +1,6 @@
 ### Table of Contents
 - [Testing](#testing)
+  * [Kinds of ESMF Tests](#kinds-of-esmf-tests)
   * [Testing Levels](#testing-levels)
 - [Repository Branching Policy](#repository-branching-policy)
 - [Releases](#releases)
@@ -7,6 +8,17 @@
 
 
 ## Testing
+
+### Kinds of ESMF Tests
+
+1.  *Library unit and system tests* are included in the library source code itself and can be run through the ESMF build system after the library is built.
+2.  *Installation checks* are sanity checks on the command line applications installed with ESMF.
+3.  *NUOPC prototypes* are skeleton applications that exercise the NUOPC API and protocols.
+4.  *Extended regridding tests* check the quality of ESMF regridding capabilities using a large number of combinations of realistic grids under higher processor counts.
+5.  *Bitwise reproducibility tests* test whether changes to the framework are expected to change answers when used in applications.  Currently this includes interpolation weights and indices.
+6.  *Memory leak tests* use a runtime memory analysis tool to detect memory leaks in the library.
+7.  *Ad-hoc tests* are written to study particular behaviors such as profiling a part of the system undergoing optimization.  They are discarded after the implementation is complete.
+
 
 ### Testing Levels
 
