@@ -1,3 +1,5 @@
+## Testing
+
 ## Repository Branching Policy
 
 ESMF uses a branching policy adapted from [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/). There are two permanent branches, `master` and `develop` as well as branches for feature development, fixes/patches, and releases. The branching strategy allows developers to continue committing to an integration branch (`develop`) even while a release is in process. It support patching previous releases. Finally, it support a branch (`master`) which offers a high degree of stability.
@@ -14,4 +16,13 @@ ESMF uses a branching policy adapted from [GitFlow](https://nvie.com/posts/a-suc
 
 * Patches to previous releases are handled by checking out the release branch in question and committing the fix to the release branch.  The patched release must be tagged on the release branch itself since in most cases the `master` branch will have moved on.
 
+
+## Releases
+
+### Versioning
+
+ESMF uses [semantic versioning](https://semver.org/) with the format:  MAJOR.MINOR.PATCH
+* MAJOR release increments indicate substantial new capabilities or, in rare cases, backward incompatibility
+* MINOR release increments indicate addition of backward compatible features
+* PATCH release increments indicate backward compatible bug fixes
 
