@@ -2,7 +2,7 @@
 
 ## Repository Branching Policy
 
-ESMF uses a branching policy adapted from [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/). There are two permanent branches, `master` and `develop` as well as branches for feature development, fixes/patches, and releases. The branching strategy allows developers to continue committing to an integration branch (`develop`) even while a release is in process. It support patching previous releases. Finally, it support a branch (`master`) which offers a high degree of stability.
+ESMF uses a branching policy adapted from [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/). There are two permanent branches, `master` and `develop` as well as branches for feature development and releases. The branching strategy allows developers to continue committing to an integration branch (`develop`) even while a release is in process. It support patching previous releases. Finally, it support a branch (`master`) which offers a high degree of stability.
 
 **Description of branches:**
 
