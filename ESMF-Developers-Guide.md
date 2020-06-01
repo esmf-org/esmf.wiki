@@ -8,3 +8,7 @@ ESMF uses a branching policy adapted from [GitFlow](https://nvie.com/posts/a-suc
 
 * `master` is the stable branch and contains tags for major and minor releases of ESMF as well as "beta snapshots" which are development snapshots that have undergone enough testing to ensure stability on most platforms with popular compiler and MPI combinations.  Most developers are not committing or merging to `master` for day-to-day development.  Instead, `master` is updated by merging from `develop` during a release process or to prepare a "beta snapshot."
 
+* Feature branches (prefixed with: `feature/`, e.g., `feature/update_io`) are where development occurs for new features.  In most cases feature branches are branched from the `develop` branch to stay close to the latest integration of code from all developers.  Feature branches are merged back into `develop` when branch testing indicates that the feature is ready for integration testing, or a logical subset of the feature is ready for integration testing.
+
+
+
