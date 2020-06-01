@@ -20,8 +20,34 @@ Testing levels provide a way to easily communicate how extensively a particular 
   <tr>
     <td>1</td>
     <td>
-       PASS if local branch testing in the developer's environment using "make check" reports no errors. 
+       PASS if local branch testing in the developer's environment using 
+       <code>make check</code> reports no errors. 
        (Assumes unit and/or system tests have been implemented capturing the new features or fix.)
+    </td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>
+       PASS if multiple OS and compiler configurations pass level 1 testing on the 
+       feature branch or the <code>develop</code> branch.
+       This level is provided by continuous integration (CI) testing in real time.
+    </td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>
+       PASS if a broad range of compiler and MPI combinations pass: (1) library unit and system tests, 
+       (2) NUOPC prototypes, and (3) extended regridding tests.
+       This level of testing is provided by "nightly" regression test scripts on a range of HPC platforms.
+    </td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>
+       PASS if successfully tested in production (or near-production) environment(s) 
+       with target application(s) and all bit-reproducibility tests pass.
+       This level of testing may require assistance from customers to run 
+       their application in the production environment.
     </td>
   </tr>
 </table>
