@@ -34,7 +34,7 @@
      * Reason for change: This commit fixes a problem that could result in erroneously unmapped destinations when going from a very fine source grid to a coarse destination grid (e.g. 1/20 degree to 10x15 degree).
      * Expected bit-for-bit changes:
          * ESMF_REGRIDMETHOD_CONSERVE_2ND: roundoff level changes in weight values because of a change in the order of calculation.
-         * ********All regrid methods: Missing weights being added for very fine source grid to coarse destination grid regridding cases as this fix comes into play.
+         * All regrid methods: Missing weights being added for very fine source grid to coarse destination grid regridding cases as this fix comes into play.
 
 # ESMF_8_1_0_beta_snapshot_07 #
 
