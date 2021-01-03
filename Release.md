@@ -1,6 +1,6 @@
 ## Releases
 
-### Release Procedure
+### Major/Minor Release Procedure
 
 1. Create release branch from `develop` (i.e., `release/X.Y`).  From this point on,
    only fixes, tests, documentation changes on the release branch - no new development.
@@ -13,6 +13,9 @@
 1. Switch nightly test scripts to release tag and collect summary test reports for supported platforms.
    Create supported platforms table ([example](http://earthsystemmodeling.org/release/platforms_8_0_1)).
 1. Generate documentation and post to ESMF web site.  (See [docs/release](https://github.com/esmf-org/esmf-org.github.io/tree/master/docs/release) folder.) 
+
+### Patch Release Procedure
+*in progress*
 
 ### Versioning
 
