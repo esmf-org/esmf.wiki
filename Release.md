@@ -11,7 +11,8 @@
 1. Tag [nuopc-app-prototypes](https://github.com/esmf-org/nuopc-app-prototypes) repository
 1. Tag for ESMPy? (**need more info**)
 1. Switch nightly test scripts to release tag and collect summary test reports for supported platforms.
-   Create supported platforms table ([example](http://earthsystemmodeling.org/release/platforms_8_0_1)). 
+   Create supported platforms table ([example](http://earthsystemmodeling.org/release/platforms_8_0_1)).
+1. Generate documentation
 
 ### Versioning
 
