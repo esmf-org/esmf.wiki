@@ -1,5 +1,5 @@
-This is a custom sidebar.
+## Developers Guide
 
-* first item
-* second item
-* last item
+* Repository
+* Testing
+* Release Procedure
