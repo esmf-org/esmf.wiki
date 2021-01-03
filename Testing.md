@@ -1,0 +1,65 @@
+## Testing
+
+### Kinds of ESMF Tests
+
+1.  *Library unit and system tests* are included in the library source code itself and can be run through the ESMF build system after the library is built.
+2.  *Installation checks* are sanity checks on the command line applications installed with ESMF.
+3.  *NUOPC prototypes* are skeleton applications that exercise the NUOPC API and protocols.
+4.  *Extended regridding tests* check the quality of ESMF regridding capabilities using a large number of combinations of realistic grids under higher processor counts.
+5.  *Bitwise reproducibility tests* test whether changes to the framework are expected to change answers when used in applications.  Currently this includes interpolation weights and indices.
+6.  *Memory leak tests* use a runtime memory analysis tool to detect memory leaks in the library.
+7.  *Ad-hoc tests* are written to study particular behaviors such as profiling a part of the system undergoing optimization.  They are discarded after the implementation is complete.
+
+
+### Testing Levels
+
+Testing levels provide a way to easily communicate how extensively a particular version of ESMF has been tested, and by implication, the expected degree of stability.  In general, smaller testing levels rely on faster and more localized test procedures to maximize development productivity.  Higher testing levels require broader, more comprehensive, and more expensive testing procedures in order to ensure maximum portability, stability, and consistency of the framework.
+
+<table>
+  <tr>
+    <th>Level</th>
+    <th>Criteria</th>
+    <th>Method</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>
+       PASS if local branch testing in the developer's environment using 
+       <code>make check</code> reports no failures. 
+       (Assumes unit and/or system tests have been implemented capturing the new features or fix.)
+    </td>
+    <td>
+        Manual execution by developer
+    </td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>
+       PASS if multiple OS and compiler configurations pass level 1 testing on the 
+       feature branch or the <code>develop</code> branch.       
+    </td>
+    <td>
+       Continuous Integration (CI) when pushed to branch
+    </td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>
+       PASS if a broad range of compiler and MPI combinations pass: (1) library unit and system tests, 
+       (2) NUOPC prototypes, and (3) extended regridding tests.
+    </td>
+    <td>
+      Automated "nightly" regression test scripts on a range of HPC platforms.
+    </td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>
+       PASS if successfully tested in production (or near-production) environment(s) 
+       with target application(s) and all bit-reproducibility tests pass.       
+    </td>
+    <td>
+       Manual execution of application in production environment.  (May require customer assistance.)
+    </td>
+  </tr>
+</table>
