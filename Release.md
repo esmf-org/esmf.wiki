@@ -6,7 +6,7 @@
    only fixes, tests, documentation changes on the release branch - no new development.
 1. Run *Public APIs Not Tested* script and add any missing tests (**need link to script**)
 1. Generate [API change spreadsheet](https://docs.google.com/spreadsheets/d/1Cob9HxsYGw_7bn18xYNOX95-KFNGK6UGv-XNLI_7tJc/edit#gid=774098635) (**need link to script**)
-1. Collect Release Notes and Known Bugs.  These are listed on the GitHub release tag page ([example](https://github.com/esmf-org/esmf/releases/tag/ESMF_8_0_1)), added to the [master list of all releases](http://earthsystemmodeling.org/static/releases.html), and sent out to the esmf_info email list.
+1. Collect Release Notes and Known Bugs.  These are listed on the GitHub release tag page ([example](https://github.com/esmf-org/esmf/releases/tag/ESMF_8_0_1)), added to the [master list of all releases](http://earthsystemmodeling.org/static/releases.html) (see [how to change the ESMF web site](https://github.com/esmf-org/esmf-org.github.io#esmf-web-site)), and sent out to the esmf_info email list.
 1. Test applications with release candidate tag.  If successful create release tag.
 1. Tag [nuopc-app-prototypes](https://github.com/esmf-org/nuopc-app-prototypes) repository
 1. Tag for ESMPy? (**need more info**)
