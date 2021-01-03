@@ -1,5 +1,5 @@
 ### Developers Guide
 
 * [Repository](Repository)
-* Testing
-* Release Procedure
+* [Testing](Testing)
+* [Release Procedure](Release)
