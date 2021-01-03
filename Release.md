@@ -5,7 +5,8 @@
 1. Create release branch from `develop` (i.e., `release/X.Y`)
 2. Run *Public APIs Not Tested* script and add any missing tests (**need link to script**)
 3. Generate [API change spreadsheet](https://docs.google.com/spreadsheets/d/1Cob9HxsYGw_7bn18xYNOX95-KFNGK6UGv-XNLI_7tJc/edit#gid=774098635) (**need link to script**)
-4. 
+4. Collect Release Notes and Known Bugs
+5. Application testing using release candidate tag
 
 ### Versioning
 
