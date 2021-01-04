@@ -5,6 +5,6 @@ All ESMF technical documentation is built automatically through [CircleCI](https
 - Docs are pushed to [docs/nightly](https://github.com/esmf-org/esmf-org.github.io/tree/master/docs/nightly) in the ESMF website repository.
 - Docs are accessible at: http://earthsystemmodeling.org/doc/
 
-
 ## Build Docs Locally
 
+The CircleCI job about uses a set of Docker images that include all the dependencies for building the docs.  Pre-built images are available on the [ESMF DockerHub](https://hub.docker.com/u/esmf/).
