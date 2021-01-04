@@ -15,9 +15,6 @@ The CircleCI job about uses a set of Docker images that include all the dependen
 # start with an empty working directory
 cd /path/to/working/dir
 
-# get base image with doc build dependencies
-docker pull esmf/esmf-doc-base
-
 # get docker image recipe for building docs
 git clone https://github.com/ESCOMP/ESCOMP-Containers.git
 
