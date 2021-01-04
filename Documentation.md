@@ -7,7 +7,7 @@ All ESMF technical documentation is built automatically through [CircleCI](https
 
 ## Build Docs Locally
 
-The CircleCI job about uses a set of Docker images that include all the dependencies for building the docs.  Pre-built images are available on the [ESMF DockerHub](https://hub.docker.com/u/esmf/).  To build the docs locally, use the docker commands below. (Otherwise, you will need to set up all the doc generation dependencies locally, which has proven to be a complex process for many developers.) The steps below are based on the automated commands seen in the CircleCI [config.yml](https://github.com/esmf-org/esmf/blob/develop/.circleci/config.yml) configuration file.
+The CircleCI job about uses a set of Docker images that include all the dependencies for building the docs.  Pre-built images are available on the [ESMF DockerHub](https://hub.docker.com/u/esmf/).  To build the docs locally, use the docker commands below. (Otherwise, you will need to set up all the doc generation dependencies locally, which has proven to be a complex process.) The steps below are based on the automated commands seen in the CircleCI [config.yml](https://github.com/esmf-org/esmf/blob/develop/.circleci/config.yml) configuration file.
 
 ```bash
 # install docker if not available, or use docker02.cgd.ucar.edu
@@ -20,6 +20,9 @@ docker pull esmf/esmf-doc-base
 
 # get docker image recipe for building docs
 git clone https://github.com/ESCOMP/ESCOMP-Containers.git
+
+# build the image  (set ESMF_BRANCH to desired branch from which to build docs)
+docker build --file "ESCOMP-Containers/ESMF/doc/esmf-doc/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
 
 
 
