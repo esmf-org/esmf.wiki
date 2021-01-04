@@ -24,6 +24,9 @@ git clone https://github.com/ESCOMP/ESCOMP-Containers.git
 # build the image  (set ESMF_BRANCH to desired branch from which to build docs)
 docker build --file "ESCOMP-Containers/ESMF/doc/esmf-doc/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
 
+# copy the generated docs out of the container to a local directory
+# /path/to/working/dir should be an absolute path on your local machine where the docs will be copied
+docker run -v /path/to/working/dir:/host-machine esmf/esmf-doc:develop cp -r /artifacts /host-machine
 
 
 ```
