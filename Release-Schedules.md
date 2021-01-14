@@ -1,5 +1,10 @@
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
+| *8.1.0*       |               |             |            |
+| Cut Freeze    | 02/11/21      |             |            |
+| Branch Cut    | 02/18/21      |             |            |
+| Release Tag   | 03/04/21      |             |            |
+| Release       | 03/18/21      |             |            |
 | *8.0.1*       |               |             |            |
 | Soft Freeze   | 04/16/20      | 04/16/20    |            |
 | Hard Freeze   | 04/23/20      | 04/30/20    |            |
