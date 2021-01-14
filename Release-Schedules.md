@@ -1,35 +1,21 @@
-Our pre-release freeze phase has three steps:
-Soft Freeze:
-- The implementation of new feature development has come to an end.
-- Open commits continue in order to deal with broken code (old and new).
-- Open commits also continue for all doc work, including test and example codes.
+| Release 8.0.1 | proposed date | actual date | tag        |
+|---------------|---------------|-------------|------------|
+| Soft Freeze   | 04/16/20      | 04/16/20    |            |
+| Hard Freeze   | 04/23/20      | 04/30/20    |            |
+| Tag Freeze    | 05/07/20      | 05/15/20    | ESMF_8_0_1 |
+| Release       | 05/21/20      | 05/21/20    | ESMF_8_0_1 |
 
---> Triggers the following actions:
-Collect Release Notes (RNs).
-Review and fix "Public ESMF Methods Not Tested".
- 
-Hard Freeze:
-- No more open commits. All commits require prior email to the esmf_core list.
-- Focus is 100% on getting the code and documentation stable for the release.
+| Release 8.0.0 | proposed date                       | actual date | tag                         |
+|---------------|-------------------------------------|-------------|-----------------------------|
+| Soft Freeze   | ~~07/25/19~~ 07/30/19                   | 07/31/19    | ESMF_8_0_0_beta_snapshot_42 |
+| Hard Freeze   | ~~08/22/19~~ 08/29/19                   | 08/30/19    | ESMF_8_0_0_beta_snapshot_48 |
+| Tag Freeze    | ~~09/05/19~~ ~~09/12/19~~ ~~09/19/19~~ 09/26/19 | 10/03/19    | ESMF_8_0_0                  |
+| Release       | ~~09/19/19~~ ~~09/26/19~~ ~~10/03/19~~ 10/10/19 | 10/15/19    | ESMF_8_0_0                  |
 
---> Triggers the following actions:
-Prepare API change spreadsheet.
-Collect Known Bugs (KBs) (at same time review notes for all test platforms on nightly report table)
-Handing out the hard-freeze tag to application collaborators for sanity testing. This would cover unexpected build or run failures, and bit-for-bit changes.
- 
-Tag Freeze:
-- We expect no more commits before the release goes out.
-- The release tag is placed on the HEAD of TRUNK.
-- Silverio changes the test scripts to start using the release tag and starts collecting the reports for the supported platforms table.
+| Release 7.1.0r | proposed date              | actual date | tag                         |
+|----------------|----------------------------|-------------|-----------------------------|
+| Soft Freeze    | ~~01/25/18~~ 02/01/18          | 02/04/18    | ESMF_7_1_0_beta_snapshot_50 |
+| Hard Freeze    | ~~02/08/18~~ ~~02/15/18~~ 02/20/18 | 02/23/18    | ESMF_7_1_0_beta_snapshot_53 |
+| Tag Freeze     | ~~02/22/18~~ ~~03/01/18~~ 03/06/18 | 03/06/18    | ESMF_7_1_0r                 |
+| Release        | ~~03/01/18~~ 03/08/18          | 03/08/18    | ESMF_7_1_0r                 |
 
---> Triggers the following actions:
-Python interface (ESMP/ESMPy) needs to be tagged, and Silverio starts using this tag in the Python API test scripts.
-UTCs need to be tagged, and Silverio starts using this tag in the test scripts.
-EDs need to be tagged, and Silverio starts using this tag in the test scripts.
-NUOPC/Protos need to be tagged, and Silverio starts using this tag in the test scripts.
-
-These three steps are idealistic, and there will always be some unexpected issue(s) to deal with. Still, having a common understanding of the ideal freeze phases gives us something to shoot for. ☺
-
-This document does not replace the release protocol documents that Silverio maintains for internal and public releases.The focus here is on the commit policies during the freeze phases.
-
-The area below is used to coordinate and navigate through the pre-release freeze phases of the upcoming release. We’ll push finished releases down in the document and thereby create a freeze history for past releases.
