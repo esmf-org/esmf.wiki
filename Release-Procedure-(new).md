@@ -1,0 +1,98 @@
+### Major/Minor Release Procedure
+1. **Cut Freeze**
+* The last date by which to merge development work into develop branch for release X.Y.
+* Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
+2. **Cut Release Branch**
+* The develop branch is tagged one last time with a snapshot for release X.Y. All further X.Y snapshot tags on the release branch.
+* Release branch release/X.Y is created from develop.
+* From this point on, only fixes, tests, documentation changes on the release branch - no new development.
+* The develop branch is immediately unfrozen and development work toward the next release (X.Y+1) commences.
+* Branch release/X.Y also cut from develop branch for https://github.com/esmf-org/nuopc-app-prototypes.
+3. **Active Release Branch Testing**
+* Nightly artifact generation (see end of page) is activated for release/X.Y branch.
+* Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation.
+4. **API Change Spreadsheet**
+* Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled.
+* A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
+5. **Release Notes and Known Bugs**
+* A google doc is created to collect release notes from all contributing developers.
+* Based on the nightly reports, the list of known bugs is compiled under the same google doc.
+* Release notes and known bugs are listed on the GitHub release tag page (example), added to the master list of all releases (see how to change the ESMF web site). Also sent out to the esmf_info email list during Release Announcement, see below.
+6. **Applications Testing**
+* A spreadsheet is created, listing all of the applications available for testing, and the associated team member.
+* A snapshot tag on the release branch is identified as the release candidate.
+* Applications are tested with the release candidate tag.
+* Any issues encountered during applications testing are discussed on core. This might trigger an effort to fix the issue, leading to an updated release candidate. Alternatively it might be carried as a known bug for this release.
+7. **Update Versioning and Bundled Documentation**
+* All versioning in code and docs needs to indicate X.Y without snapshot suffix.
+* This affects Fortran and C refdoc, userdoc, and NUOPC refdoc.
+* The support platform table in userdoc is updated according to the available testing.
+8. **Squash Merge and Release Tag**
+* Branch release/X.Y is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
+* Branch release/X.Y is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
+9. **Release Tag Testing**
+* Switch nightly testing from release branch to release tag.
+* Start final collection of summary test reports for supported platforms table (online example).
+* Basic applications testing is repeated with the release tag.
+* There could be a delay between the release tag on the main branch, and collecting all the final summary test reports to populate the table. The official release date is determined by sending out the release announcement through the esmf_info list (see item below).
+10. **Update Web Pages**
+* Post correctly tagged doc to ESMF web site. (See docs/release folder.)
+* Update http://earthsystemmodeling.org/download/
+* Update http://earthsystemmodeling.org/static/releases.html
+11. **Release Announcement**
+* The release announcement email is written and reviewed.
+* The release announcement email is sent out to esmf_info.
+12. **Final Merge Back**
+* Merge appropriate changes from release/X.Y back to develop (for both esmf and nuopc-app-prototypes repos).
+* Changes are expected to be merged from release/X.Y to develop throughout the release process. This is the final check to make sure nothing was missed.
+
+### Patch Release Procedure
+1. **Cut Patch Branch**
+* Patch branch patch/X.Y.Z is created from main, starting at release tag ESMF_X_Y_0.
+2. **Active Patch Branch Testing**
+* Nightly artifact generation (see end of page) is activated for patch/X.Y.Z.
+3. **Patch Work**
+* Developers merge fixes from develop branch or implement on patch/X.Y.Z.
+* Any fix implemented directly on patch/X.Y.Z must be considered for back merging into develop.
+4. **Follow "Major/Minor Release Procedure"** starting with item #4.
+
+### Versioning
+Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with the format:  MAJOR.MINOR.PATCH
+* MAJOR release increments indicate substantial new capabilities or, in rare cases, backward incompatibility
+* MINOR release increments indicate addition of backward compatible features
+* PATCH release increments indicate backward compatible bug fixes
+
+### Nightly Artifact Generation
+The release procedures outlined above assume that the following artifacts are generated nightly on develop, and can easily be set to (in addition to develop) be generate for any other branch:
+* Library regression test reports across a set of test platforms.
+* NUOPC prototype regression test reports across a set of test platforms.
+* RegridWeightGen with BFB regression test reports across a set of test platforms.
+* Build of all documentation from a designated build platform.
+* “Public API Not Tested” reports (Fortran and C) from a designated build platform. (need link to script, should be available in container)
+* Raw diffs of reference document API sections providing info for API change set.
+
+### Release Time Tables
+
+| Release/Phase | proposed date | actual date | tag        |
+|---------------|---------------|-------------|------------|
+| *8.1.0*       |               |             |            |
+| Cut Freeze    | 02/11/21      |             |            |
+| Branch Cut    | 02/18/21      |             |            |
+| Release Tag   | 03/04/21      |             |            |
+| Release       | 03/18/21      |             |            |
+| *8.0.1*       |               |             |            |
+| Soft Freeze   | 04/16/20      | 04/16/20    |            |
+| Hard Freeze   | 04/23/20      | 04/30/20    |            |
+| Tag Freeze    | 05/07/20      | 05/15/20    | ESMF_8_0_1 |
+| Release       | 05/21/20      | 05/21/20    | ESMF_8_0_1 |
+| *8.0.0*       |               |             |            |
+| Soft Freeze   | ~~07/25/19~~ 07/30/19                   | 07/31/19    | ESMF_8_0_0_beta_snapshot_42 |
+| Hard Freeze   | ~~08/22/19~~ 08/29/19                   | 08/30/19    | ESMF_8_0_0_beta_snapshot_48 |
+| Tag Freeze    | ~~09/05/19~~ ~~09/12/19~~ ~~09/19/19~~ 09/26/19 | 10/03/19    | ESMF_8_0_0                |
+| Release       | ~~09/19/19~~ ~~09/26/19~~ ~~10/03/19~~ 10/10/19 | 10/15/19    | ESMF_8_0_0                  |
+| *7.1.0r*      |               |             |            |
+| Soft Freeze    | ~~01/25/18~~ 02/01/18          | 02/04/18    | ESMF_7_1_0_beta_snapshot_50 |
+| Hard Freeze    | ~~02/08/18~~ ~~02/15/18~~ 02/20/18 | 02/23/18    | ESMF_7_1_0_beta_snapshot_53 |
+| Tag Freeze     | ~~02/22/18~~ ~~03/01/18~~ 03/06/18 | 03/06/18    | ESMF_7_1_0r                 |
+| Release        | ~~03/01/18~~ 03/08/18          | 03/08/18    | ESMF_7_1_0r                 |
+
