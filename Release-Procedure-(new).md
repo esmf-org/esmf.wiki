@@ -2,7 +2,7 @@
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
-2. **Cut Release Branch**
+2. **Branch Cut**
 * The develop branch is tagged one last time with a snapshot for release X.Y. All further X.Y snapshot tags on the release branch.
 * Release branch release/X.Y is created from develop.
 * From this point on, only fixes, tests, documentation changes on the release branch - no new development.
@@ -47,7 +47,7 @@
 * Changes are expected to be merged from release/X.Y to develop throughout the release process. This is the final check to make sure nothing was missed.
 
 ### Patch Release Procedure
-1. **Cut Patch Branch**
+1. **Patch Branch Cut**
 * Patch branch patch/X.Y.Z is created from main, starting at release tag ESMF_X_Y_0.
 2. **Active Patch Branch Testing**
 * Nightly artifact generation (see end of page) is activated for patch/X.Y.Z.
