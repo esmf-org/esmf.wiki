@@ -27,7 +27,7 @@
 7. **Update Versioning and Bundled Documentation**
 * All versioning in code and docs needs to indicate X.Y without snapshot suffix.
 * This affects Fortran and C refdoc, userdoc, and NUOPC refdoc.
-* The support platform table in userdoc is updated according to the available testing.
+* The supported platform table in userdoc is updated according to the available testing.
 8. **Squash Merge and Release Tag**
 * Branch release/X.Y is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
