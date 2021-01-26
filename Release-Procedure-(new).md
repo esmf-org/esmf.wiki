@@ -17,6 +17,7 @@
 5. **Release Notes and Known Bugs**
 * A google doc is created to collect release notes from all contributing developers.
 * Based on the nightly reports, the list of known bugs is compiled under the same google doc.
+* A call is scheduled with all contributing developers to review release notes and known bugs.
 * Release notes and known bugs are listed on the GitHub release tag page (example), added to the master list of all releases (see how to change the ESMF web site). Also sent out to the esmf_info email list during Release Announcement, see below.
 6. **Applications Testing**
 * A spreadsheet is created, listing all of the applications available for testing, and the associated team member.
