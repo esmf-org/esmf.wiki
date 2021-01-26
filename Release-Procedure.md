@@ -1,3 +1,9 @@
+### Versioning
+Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with the format:  MAJOR.MINOR.PATCH
+* MAJOR release increments indicate substantial new capabilities or, in rare cases, backward incompatibility
+* MINOR release increments indicate addition of backward compatible features
+* PATCH release increments indicate backward compatible bug fixes
+
 ### Major/Minor Release Procedure
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.
@@ -56,12 +62,6 @@
 * Developers merge fixes from develop branch or implement on patch/X.Y.Z.
 * Any fix implemented directly on patch/X.Y.Z must be considered for back merging into develop.
 4. **Follow "Major/Minor Release Procedure"** starting with item #4.
-
-### Versioning
-Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with the format:  MAJOR.MINOR.PATCH
-* MAJOR release increments indicate substantial new capabilities or, in rare cases, backward incompatibility
-* MINOR release increments indicate addition of backward compatible features
-* PATCH release increments indicate backward compatible bug fixes
 
 ### Nightly Artifact Generation
 The release procedures outlined above assume that the following artifacts are generated nightly on develop, and can easily be set to (in addition to develop) be generate for any other branch:
