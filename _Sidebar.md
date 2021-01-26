@@ -3,4 +3,4 @@
 * [Repository](Repository)
 * [Documentation](Documentation)
 * [Testing](Testing)
-* [Release Procedure](Release)
+* [Release Procedure](Release Procedure)
