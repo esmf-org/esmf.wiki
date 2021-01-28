@@ -8,6 +8,8 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
+* This is also the time to take care of the following code clean-up actions:
+  * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
 2. **Branch Cut**
 * The develop branch is tagged one last time with a snapshot for release X.Y. All further X.Y snapshot tags on the release branch.
 * Release branch release/X.Y is created from develop.
