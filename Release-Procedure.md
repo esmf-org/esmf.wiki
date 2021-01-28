@@ -62,6 +62,8 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Developers merge fixes from develop branch or implement on patch/X.Y.Z.
 * Any fix implemented directly on patch/X.Y.Z must be considered for back merging into develop.
 4. **Follow "Major/Minor Release Procedure"** starting with item #4.
+* Release tag ESMF_X_Y_Z goes directly on patch/X.Y.Z branch.
+* There is no merge onto main branch.
 
 ### Nightly Artifact Generation
 The release procedures outlined above assume that the following artifacts are generated nightly on develop, and can easily be set to (in addition to develop) be generate for any other branch:
