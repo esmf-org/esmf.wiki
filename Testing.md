@@ -97,7 +97,7 @@ docker build -t "esmf/test-coverage:develop" --file "ESCOMP-Containers/ESMF/test
 docker run -v /path/to/working/dir:/host-machine esmf/test-coverage:develop cp -r /artifacts /host-machine
 
 
-#Similarly for API changes 
+# Similarly for API changes 
 # build the image  (set ESMF_BRANCH to desired branch from which to run api changes)
 docker build -t "esmf/api-change:develop" --file "ESCOMP-Containers/ESMF/API_changes/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
 
