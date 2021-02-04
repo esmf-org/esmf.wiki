@@ -63,3 +63,35 @@ Testing levels provide a way to easily communicate how extensively a particular 
     </td>
   </tr>
 </table>
+
+### Test Coverage
+
+Test Coverage is built automatically through [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf) on each commit to a branch, including `develop`.  After a commit, on CircleCI find the `run-test-coverage` job under the `test-coverage-commit` workflow and click on the *ARTIFACTS* tab. The test coverage html files are available from there in a zip file for local download, if needed.  The html files are also automatically pushed to the esmf-test-artifacts repo.
+
+- Html files are pushed to [develop/test_coverage](https://github.com/esmf-org/esmf-test-artifacts) in the esmf-test-artifacts repository.
+
+### Running Test Coverage Locally
+
+The CircleCI job about uses a set of Docker images that include all the dependencies for building the docs.  Pre-built images are available on the [ESMF DockerHub](https://hub.docker.com/u/esmf/).  To run the test_coverage script locally, use the docker commands below. (Otherwise, you will need to set up all the doc generation dependencies locally, which has proven to be a complex process.) The steps below are based on the automated commands seen in the CircleCI [config.yml](https://github.com/esmf-org/esmf/blob/develop/.circleci/config.yml) configuration file.
+
+```bash
+# install docker if not available, or use docker02.cgd.ucar.edu
+
+# start with an empty working directory
+cd /path/to/working/dir
+
+# get docker image recipe for building docs
+git clone https://github.com/ESCOMP/ESCOMP-Containers.git
+
+# build the base
+docker build -t "esmf/esmf-doc-base" --file "ESCOMP-Containers/ESMF/doc/esmf-doc-base/Dockerfile" --build-arg DOCKER_NAMESPACE="esmf" .
+
+# build the image  (set ESMF_BRANCH to desired branch from which to run test coverage)
+docker build -t "esmf/test-coverage:develop" --file "ESCOMP-Containers/ESMF/test_coverage/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
+
+# copy the generated docs out of the container to a local directory
+# /path/to/working/dir should be an absolute path on your local machine where the docs will be copied
+docker run -v /path/to/working/dir:/host-machine esmf/test-coverage:develop cp -r /artifacts /host-machine
+
+
+```
