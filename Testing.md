@@ -99,7 +99,7 @@ docker run -v /path/to/working/dir:/host-machine esmf/test-coverage:develop cp -
 
 # Similarly for API changes 
 # build the image  (set ESMF_BRANCH to desired branch from which to run api changes)
-docker build -t "esmf/api-change:develop" --file "ESCOMP-Containers/ESMF/API_changes/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
+docker build -t "esmf/api-change:develop" --file "ESCOMP-Containers/ESMF/API_changes/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --build-arg TAG2="ESMF_8_0_1" --no-cache .
 
 # copy the generated docs out of the container to a local directory
 # /path/to/working/dir should be an absolute path on your local machine where the .out files will be copied
