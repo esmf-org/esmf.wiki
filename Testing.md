@@ -74,7 +74,7 @@ Test Coverage is run automatically through [CircleCI](https://app.circleci.com/p
 
 API Changes is run automatically through [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf) on approval by the user. After a commit, on CircleCI find the `run-api-change` job under the `api-change-commit` workflow and click on the *ARTIFACTS* tab. The api change and diff files of two different tags are available from there in a zip file for local download, if needed.  The files are also automatically pushed to the esmf-test-artifacts repo.
 
-- Api change and diff files are pushed to [api_change](https://github.com/esmf-org/esmf-test-artifacts) in the esmf-test-artifacts repository.
+- Api changes and diff files are pushed to [api_change](https://github.com/esmf-org/esmf-test-artifacts) in the esmf-test-artifacts repository.
 
 ### Running Test Coverage and API Change Locally
 
@@ -99,6 +99,7 @@ docker run -v /path/to/working/dir:/host-machine esmf/test-coverage:develop cp -
 
 # Similarly for API changes 
 # build the image  (set ESMF_BRANCH to desired branch from which to run api changes)
+# API changes is used to see change between two different tags TAG1 by default is "develop" and TAG2 is passed as an argument
 docker build -t "esmf/api-change:develop" --file "ESCOMP-Containers/ESMF/API_changes/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --build-arg TAG2="ESMF_8_0_1" --no-cache .
 
 # copy the generated docs out of the container to a local directory
