@@ -7,6 +7,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 ### Major/Minor Release Procedure
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.
+* After this date, until after the release branch cut and develop branch is unfrozen, all pushes to develop require prior core discussion.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
 * This is also the time to take care of the following code clean-up actions:
   * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
@@ -81,7 +82,7 @@ The release procedures outlined above assume that the following artifacts are ge
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
 | *8.1.0*       |               |             |            |
-| Cut Freeze    | ~~02/11/21~~ 02/15/21   |             |            |
+| Cut Freeze    | ~~02/11/21~~ 02/15/21   | 02/15/21            |            |
 | Branch Cut    | 02/18/21      |             |            |
 | Release Tag   | 03/04/21      |             |            |
 | Release       | 03/18/21      |             |            |
