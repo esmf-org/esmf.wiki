@@ -82,7 +82,7 @@ The release procedures outlined above assume that the following artifacts are ge
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
 | *8.1.0*       |               |             |            |
-| Cut Freeze    | ~~02/11/21~~ 02/15/21   | 02/15/21            |            |
+| Cut Freeze    | ~~02/11/21~~ 02/15/21   | 02/15/21 | ESMF_8_1_0_beta_snapshot_46  |
 | Branch Cut    | 02/18/21      |             |            |
 | Release Tag   | 03/04/21      |             |            |
 | Release       | 03/18/21      |             |            |
