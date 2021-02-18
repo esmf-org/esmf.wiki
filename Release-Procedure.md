@@ -7,6 +7,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 ### Major/Minor Release Procedure
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.0.
+* From this point on, only fixes, tests, documentation changes on the release branch - no new development.
 * After this date, until after the release branch cut and develop branch is unfrozen, all pushes to develop require prior core discussion.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
 * This is also the time to take care of the following code clean-up actions:
@@ -14,7 +15,6 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 2. **Branch Cut**
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
 * Release branch release/X.Y.0 is created from develop.
-* From this point on, only fixes, tests, documentation changes on the release branch - no new development.
 * The develop branch is immediately unfrozen and development work toward the next release (X.Y+1.0) commences.
 * Branch release/X.Y.0 also cut from develop branch for https://github.com/esmf-org/nuopc-app-prototypes.
 3. **Active Release Branch Testing**
@@ -83,7 +83,7 @@ The release procedures outlined above assume that the following artifacts are ge
 |---------------|---------------|-------------|------------|
 | *8.1.0*       |               |             |            |
 | Cut Freeze    | ~~02/11/21~~ 02/15/21   | 02/15/21 | ESMF_8_1_0_beta_snapshot_46  |
-| Branch Cut    | 02/18/21      |             |            |
+| Branch Cut    | 02/18/21      | 02/18/21    | ESMF_8_1_0_beta_snapshot_47         |
 | Release Tag   | 03/04/21      |             |            |
 | Release       | 03/18/21      |             |            |
 | *8.0.1*       |               |             |            |
