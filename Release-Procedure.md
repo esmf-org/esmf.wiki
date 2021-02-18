@@ -6,19 +6,19 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 
 ### Major/Minor Release Procedure
 1. **Cut Freeze**
-* The last date by which to merge development work into develop branch for release X.Y.
+* The last date by which to merge development work into develop branch for release X.Y.0.
 * After this date, until after the release branch cut and develop branch is unfrozen, all pushes to develop require prior core discussion.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
 * This is also the time to take care of the following code clean-up actions:
   * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
 2. **Branch Cut**
-* The develop branch is tagged one last time with a snapshot for release X.Y. All further X.Y snapshot tags on the release branch.
-* Release branch release/X.Y is created from develop.
+* The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
+* Release branch release/X.Y.0 is created from develop.
 * From this point on, only fixes, tests, documentation changes on the release branch - no new development.
-* The develop branch is immediately unfrozen and development work toward the next release (X.Y+1) commences.
-* Branch release/X.Y also cut from develop branch for https://github.com/esmf-org/nuopc-app-prototypes.
+* The develop branch is immediately unfrozen and development work toward the next release (X.Y+1.0) commences.
+* Branch release/X.Y.0 also cut from develop branch for https://github.com/esmf-org/nuopc-app-prototypes.
 3. **Active Release Branch Testing**
-* Nightly artifact generation (see end of page) is activated for release/X.Y branch.
+* Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
 * Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation.
 4. **API Change Spreadsheet**
 * Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled.
@@ -34,12 +34,12 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Applications are tested with the release candidate tag.
 * Any issues encountered during applications testing are discussed on core. This might trigger an effort to fix the issue, leading to an updated release candidate. Alternatively it might be carried as a known bug for this release.
 7. **Update Versioning and Bundled Documentation**
-* All versioning in code and docs needs to indicate X.Y without snapshot suffix.
+* All versioning in code and docs needs to indicate X.Y.0 without snapshot suffix.
 * This affects Fortran and C refdoc, userdoc, and NUOPC refdoc.
 * The supported platform table in userdoc is updated according to the available testing.
 8. **Squash Merge and Release Tag**
-* Branch release/X.Y is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
-* Branch release/X.Y is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
+* Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
+* Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
 9. **Release Tag Testing**
 * Switch nightly testing from release branch to release tag.
 * Start final collection of summary test reports for supported platforms table (online example).
@@ -53,8 +53,8 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * The release announcement email is written and reviewed.
 * The release announcement email is sent out to esmf_info.
 12. **Final Merge Back**
-* Merge appropriate changes from release/X.Y back to develop (for both esmf and nuopc-app-prototypes repos).
-* Changes are expected to be merged from release/X.Y to develop throughout the release process. This is the final check to make sure nothing was missed.
+* Merge appropriate changes from release/X.Y.0 back to develop (for both esmf and nuopc-app-prototypes repos).
+* Changes are expected to be merged from release/X.Y.0 to develop throughout the release process. This is the final check to make sure nothing was missed.
 
 ### Patch Release Procedure
 1. **Patch Branch Cut**
