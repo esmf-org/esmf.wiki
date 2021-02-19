@@ -16,7 +16,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
 * Release branch release/X.Y.0 is created from develop.
 * The develop branch is immediately unfrozen and development work toward the next release (X.Y+1.0) commences.
-* Branch release/X.Y.0 also cut from develop branch for https://github.com/esmf-org/nuopc-app-prototypes.
+* Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
 3. **Active Release Branch Testing**
 * Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
 * Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation.
@@ -40,6 +40,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 8. **Squash Merge and Release Tag**
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
+* Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag ESMF_X_Y_0.
 9. **Release Tag Testing**
 * Switch nightly testing from release branch to release tag.
 * Start final collection of summary test reports for supported platforms table (online example).
