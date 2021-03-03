@@ -85,7 +85,7 @@ The release procedures outlined above assume that the following artifacts are ge
 | *8.1.0*       |               |             |            |
 | Cut Freeze    | ~~02/11/21~~ 02/15/21   | 02/15/21 | ESMF_8_1_0_beta_snapshot_46  |
 | Branch Cut    | 02/18/21      | 02/18/21    | ESMF_8_1_0_beta_snapshot_47         |
-| Release Tag   | 03/04/21      |             |            |
+| Release Tag   | ~~03/04/21~~ 03/11/21      |             |            |
 | Release       | 03/18/21      |             |            |
 | *8.0.1*       |               |             |            |
 | Soft Freeze   | 04/16/20      | 04/16/20    |            |
