@@ -14,3 +14,24 @@ To use modules:
 source /project/esmf/stack/homebrew/opt/modules/init/bash
 module use /project/esmf/stack/modulefiles
 ```
+
+We are maintaining our own stack of compilers and libs.
+
+GNU compilers are installed by homebrew, for example:
+```
+/project/esmf/stack/homebrew/Cellar/gcc@9/9.3.0_1
+```
+
+Other libs have been built from source using the homebrew compilers and installed under:
+```
+/project/esmf/stack/install
+```
+These are organized by compiler, for example:
+```
+cgdm-catania:9.3.0 dunlap$ pwd
+/project/esmf/stack/install/gcc/9.3.0
+cgdm-catania:9.3.0 dunlap$ ls
+hdf5		mpich		netcdf-c	netcdf-fortran
+```
+
+
