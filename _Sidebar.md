@@ -4,5 +4,5 @@
 * [Documentation](Documentation)
 * [Testing](Testing)
 * [Release Procedure](Release-Procedure)
-* ESMF-managed machines
+* [ESMF-managed machines](Release-Procedure)
   * [Catania](Machine:-Catania)
