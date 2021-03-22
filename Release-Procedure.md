@@ -34,10 +34,13 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Applications are tested with the release candidate tag.
 * Any issues encountered during applications testing are discussed on core. This might trigger an effort to fix the issue, leading to an updated release candidate. Alternatively it might be carried as a known bug for this release.
 7. **Update Versioning and Bundled Documentation**
+* Put a beta snapshot tag on release/X.Y.0 branch. This is a good point to merge changes back to develop.
 * All versioning in code and docs needs to indicate X.Y.0 without snapshot suffix.
 * This affects Fortran and C refdoc, userdoc, and NUOPC refdoc.
-* The supported platform table in userdoc is updated according to the available testing.
+* The supported platform table in userdoc (build/doc/user_arch.tex) is updated to point to online version of the table for this release.
+* Make sure all the ESMPy changes required for the release are made under src/addon/ESMPy. Specifically this affects any version specific documentation.
 8. **Squash Merge and Release Tag**
+* Put a last beta snapshot tag on release/X.Y.0 branch.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag ESMF_X_Y_0.
