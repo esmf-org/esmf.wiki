@@ -44,19 +44,27 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag ESMF_X_Y_0.
-9. **Release Tag Testing**
+9. **Release Tag Testing and Collection**
 * Switch nightly testing from release branch to release tag.
 * Start final collection of summary test reports for supported platforms table (online example).
-* Basic applications testing is repeated with the release tag.
+* The test report summary are copied and archived under the NCAR hosted location (see https://github.com/esmf-org/esmf-org.github.io#hosting-data-and-larger-files).
+* The Supported Platforms page for the release is assembled. This page contains links to the summary reports hosted on the NCAR server.
+* Basic applications testing is repeated with the release tag. (OPTIONAL!)
 * There could be a delay between the release tag on the main branch, and collecting all the final summary test reports to populate the table. The official release date is determined by sending out the release announcement through the esmf_info list (see item below).
 10. **Update Web Pages**
 * Post correctly tagged doc to ESMF web site. (See docs/release folder.)
+* Update the ./docs/release/latest symbolic link.
 * Update http://earthsystemmodeling.org/download/
 * Update http://earthsystemmodeling.org/static/releases.html
-11. **Release Announcement**
+11. **Release under GitHub**
+* Create a new release under https://github.com/esmf-org/esmf
+* Create a new release under https://github.com/esmf-org/nuopc-app-prototypes
+* Create a new release under https://github.com/esmf-org/esmf-extended-tests
+12. **Release Announcement**
 * The release announcement email is written and reviewed.
+* Contents of the release announcement is also posted under the GitHub release page for https://github.com/esmf-org/esmf
 * The release announcement email is sent out to esmf_info.
-12. **Final Merge Back**
+13. **Final Merge Back**
 * Merge appropriate changes from release/X.Y.0 back to develop (for both esmf and nuopc-app-prototypes repos).
 * Changes are expected to be merged from release/X.Y.0 to develop throughout the release process. This is the final check to make sure nothing was missed.
 
