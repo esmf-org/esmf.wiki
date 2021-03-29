@@ -54,8 +54,9 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 10. **Update Web Pages**
 * Post correctly tagged doc to ESMF web site. (See docs/release folder.)
 * Update the ./docs/release/latest symbolic link.
-* Update http://earthsystemmodeling.org/download/
-* Update http://earthsystemmodeling.org/static/releases.html
+* Update https://earthsystemmodeling.org/download/
+* Update https://earthsystemmodeling.org/doc/
+* Update https://earthsystemmodeling.org/static/releases.html (copy from the new_releases.html page started earlier)
 11. **Release under GitHub**
 * Create a new release under https://github.com/esmf-org/esmf
 * Create a new release under https://github.com/esmf-org/nuopc-app-prototypes
