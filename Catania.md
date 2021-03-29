@@ -7,6 +7,12 @@ From VPN or Cheyenne:
 ssh cgdm-catania.cgd.ucar.edu
 ```
 
+### File System
+Our project has space here:
+```bash
+cd /project/esmf
+```
+
 ### Build Environment
 
 To use modules:
