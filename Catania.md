@@ -13,6 +13,12 @@ To use modules:
 ```bash
 source /project/esmf/stack/homebrew/opt/modules/init/bash
 module use /project/esmf/stack/modulefiles
+
+# list available modules
+module av
+
+# load modules
+module load <what you want to load>
 ```
 
 We are maintaining our own stack of compilers and libs.
