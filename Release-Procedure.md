@@ -52,16 +52,16 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * The Supported Platforms page for the release is assembled. This page contains links to the summary reports hosted on the NCAR server.
 * Basic applications testing is repeated with the release tag. (OPTIONAL!)
 * There could be a delay between the release tag on the main branch, and collecting all the final summary test reports to populate the table. The official release date is determined by sending out the release announcement through the esmf_info list (see item below).
-10. **Update Web Pages**
-* Post correctly tagged doc to ESMF web site. (See docs/release folder.)
-* Update the ./docs/release/latest symbolic link.
-* Update https://earthsystemmodeling.org/download/
-* Update https://earthsystemmodeling.org/doc/
-* Update https://earthsystemmodeling.org/static/releases.html (copy from the new_releases.html page started earlier)
-11. **Release under GitHub**
+10. **Release under GitHub**
 * Create a new release (from release tag) under https://github.com/esmf-org/esmf
 * Create a new release (from release tag) under https://github.com/esmf-org/nuopc-app-prototypes
 * Create a new release (from release tag) under https://github.com/esmf-org/esmf-extended-tests
+11. **Update Web Pages**
+* Post correctly tagged doc to ESMF web site. (See docs/release folder.)
+* Update the ./docs/release/latest symbolic link.
+* Update https://earthsystemmodeling.org/static/releases.html (copy from the new_releases.html page started earlier)
+* Update https://earthsystemmodeling.org/download/
+* Update https://earthsystemmodeling.org/doc/
 12. **Release Announcement**
 * The release announcement email is written and reviewed.
 * Contents of the release announcement is also posted under the GitHub release page for https://github.com/esmf-org/esmf
@@ -86,7 +86,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 The release procedures outlined above assume that the following artifacts are generated nightly on develop, and can easily be set to (in addition to develop) be generate for any other branch:
 * Library regression test reports across a set of test platforms.
 * NUOPC prototype regression test reports across a set of test platforms.
-* RegridWeightGen with BFB regression test reports across a set of test platforms.
+* RegridWeightGen with BFB regression test reports across a set of test platforms. For this the RegridWeightGen used should be from extended-tests tag of the previous release. This version of the RegridWeightGen is then used (1) to generated the baseline weight files using an ESMF installation with the previous release tag, and (2) the new release weight files with an ESMF installation with the new release tag.
 * Build of all documentation from a designated build platform.
 * “Public API Not Tested” reports (Fortran and C) from a designated build platform. (need link to script, should be available in container)
 * Raw diffs of reference document API sections providing info for API change set.
@@ -99,7 +99,7 @@ The release procedures outlined above assume that the following artifacts are ge
 | Cut Freeze    | ~~02/11/21~~ 02/15/21   | 02/15/21 | ESMF_8_1_0_beta_snapshot_46   |
 | Branch Cut    | 02/18/21      | 02/18/21    | ESMF_8_1_0_beta_snapshot_47          |
 | Release Tag   | ~~03/04/21~~ ~~03/11/21~~ 03/18/21       | 03/23/21   | ESMF_8_1_0 |
-| Release       | ~~03/18/21~~ 03/25/21      |             |            |
+| Release       | ~~03/18/21~~ 03/25/21                    | 03/29/21   | ESMF_8_1_0 |
 | *8.0.1*       |               |             |            |
 | Soft Freeze   | 04/16/20      | 04/16/20    |            |
 | Hard Freeze   | 04/23/20      | 04/30/20    |            |
