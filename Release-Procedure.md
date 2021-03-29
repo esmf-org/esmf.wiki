@@ -58,9 +58,9 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Update https://earthsystemmodeling.org/doc/
 * Update https://earthsystemmodeling.org/static/releases.html (copy from the new_releases.html page started earlier)
 11. **Release under GitHub**
-* Create a new release under https://github.com/esmf-org/esmf
-* Create a new release under https://github.com/esmf-org/nuopc-app-prototypes
-* Create a new release under https://github.com/esmf-org/esmf-extended-tests
+* Create a new release (from release tag) under https://github.com/esmf-org/esmf
+* Create a new release (from release tag) under https://github.com/esmf-org/nuopc-app-prototypes
+* Create a new release (from release tag) under https://github.com/esmf-org/esmf-extended-tests
 12. **Release Announcement**
 * The release announcement email is written and reviewed.
 * Contents of the release announcement is also posted under the GitHub release page for https://github.com/esmf-org/esmf
