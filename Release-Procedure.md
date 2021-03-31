@@ -12,6 +12,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
 * This is also the time to take care of the following code clean-up actions:
   * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
+  * Look for and remove any debugging timing regions inside ESMF profiles in the nuopc-app-prototypes.
 2. **Branch Cut**
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
 * Release branch release/X.Y.0 is created from develop.
