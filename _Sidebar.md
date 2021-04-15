@@ -6,3 +6,5 @@
 * [Release Procedure](Release-Procedure)
 * ESMF-managed machines
   * [Catania](Catania)
+* ESMF web site
+  * [How to update](https://github.com/esmf-org/esmf-org.github.io#readme)
