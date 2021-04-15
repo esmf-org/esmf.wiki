@@ -13,6 +13,15 @@ Our project has space here:
 cd /project/esmf
 ```
 
+### Backups
+The CGD admins set up a backup of the `/project/esmf` space
+to run weekly.  To access the backups and backup script:
+```bash
+# need to be on VPN or go through Cheyenne
+ssh discus.cgd.ucar.edu
+cd /esmfbackup
+```
+
 ### Build Environment
 
 To use modules:
