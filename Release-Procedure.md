@@ -17,6 +17,8 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
 * Release branch release/X.Y.0 is created from develop.
 * The develop branch is immediately unfrozen and development work toward the next release (X.Y+1.0) commences.
+  * Versioning is incremented in all the appropriate files.
+  * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs.
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
 3. **Active Release Branch Testing**
 * Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
