@@ -37,7 +37,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * A snapshot tag on the release branch is identified as the release candidate.
 * Applications are tested with the release candidate tag.
 * Any issues encountered during applications testing are discussed on core. This might trigger an effort to fix the issue, leading to an updated release candidate. Alternatively it might be carried as a known bug for this release.
-7. ** ESMPy **
+7. **ESMPy**
 * Run the "slow" and "data" tests i.e. nosetests -vs -a "slow, data"
 * Read and update the ESMPy README and __init__.py.
 * Search for html links to update.
