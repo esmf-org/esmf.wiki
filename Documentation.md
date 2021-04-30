@@ -13,7 +13,8 @@ The CircleCI job about uses a set of Docker images that include all the dependen
 # install docker if not available, or use docker02.cgd.ucar.edu
 
 # start with an empty working directory
-cd /path/to/working/dir
+# </path/to/working/dir> should be an absolute path on your local machine where the docs will be copied
+cd </path/to/working/dir>
 
 # get docker image recipe for building docs
 git clone https://github.com/ESCOMP/ESCOMP-Containers.git
@@ -22,8 +23,7 @@ git clone https://github.com/ESCOMP/ESCOMP-Containers.git
 docker build -t "esmf/esmf-doc:develop" --file "ESCOMP-Containers/ESMF/doc/esmf-doc/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
 
 # copy the generated docs out of the container to a local directory
-# /path/to/working/dir should be an absolute path on your local machine where the docs will be copied
-docker run -v /path/to/working/dir:/host-machine esmf/esmf-doc:develop cp -r /artifacts /host-machine
+docker run -v </path/to/working/dir>:/host-machine esmf/esmf-doc:develop cp -r /artifacts /host-machine
 
 ```
 
@@ -36,8 +36,8 @@ ESMPy documentation can be built in a similar way as ESMF documentation using Do
 # install docker if not available, or use docker02.cgd.ucar.edu
 
 # start with an empty working directory
-# /path/to/working/dir should be an absolute path on your local machine
-cd /path/to/working/dir
+# </path/to/working/dir> should be an absolute path on your local machine
+cd </path/to/working/dir>
 
 # get docker image recipe for building docs
 git clone https://github.com/ESCOMP/ESCOMP-Containers.git
@@ -47,6 +47,6 @@ git clone https://github.com/ESCOMP/ESCOMP-Containers.git
 docker build -t "esmf/esmpy-doc:<ESMF_TAG>" --file "ESCOMP-Containers/ESMF/doc/esmpy-doc/Dockerfile" --build-arg ESMF_BRANCH=<ESMF_TAG> --no-cache .
 
 # copy the generated docs out of the container to a local directory
-docker run -v /path/to/working/dir:/host-machine esmf/esmpy-doc:<ESMF_TAG> cp -r /artifacts /host-machine
+docker run -v </path/to/working/dir>:/host-machine esmf/esmpy-doc:<ESMF_TAG> cp -r /artifacts /host-machine
 
 ```
