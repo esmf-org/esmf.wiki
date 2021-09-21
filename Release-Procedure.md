@@ -112,9 +112,10 @@ These artifacts are generated via [CircleCI](https://app.circleci.com/pipelines/
 * Build of all documentation from a designated build platform.
 * Test coverage reports
    * must approve this job manually in [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf).
-   * automatically pushed to: https://github.com/esmf-org/esmf-test-artifacts/tree/main/develop/platform_independent/test_coverage
+   * automatically pushed to [esmf-test-artifacts](https://github.com/esmf-org/esmf-test-artifacts/tree/main/develop/platform_independent/test_coverage)
 * API change reports 
    * must approve this job manually in [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf).
+   * automatically pushed to [esmf-test-artifacts](https://github.com/esmf-org/esmf-test-artifacts/tree/main/develop/platform_independent/api_change)
 
 
 
