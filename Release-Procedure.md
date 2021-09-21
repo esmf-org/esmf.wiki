@@ -5,6 +5,11 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * PATCH release increments indicate backward compatible bug fixes
 
 ### Major/Minor Release Procedure
+0. **Release Notes, Taking Stock, Punch List**
+* A google spreadsheet is created under shared drive https://drive.google.com/drive/u/0/folders/0AG117Jtcd5nqUk9PVA, in a directory named "Release-X.Y.0".
+* Every developer that has made contributions to ESMF since the last release, that have been merged into the develop branch, fills in the current status into the shared spreadsheet. There should be one line per major contribution, with columns for the associated Release Note and the current status. The current status entry needs to have enough details to indicate whether the feature is either completed, or is only partially completed but usable, or not yet usable at all. It should further indicate how much work is still needed for full completion.
+* A call is scheduled with all contributing developers to review the status spreadsheet. Rows are marked in a way to allow the spreadsheet to be used as a punch list for guidance in wrapping up the release.
+* The time table for the release is planned out and posted below.
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.0.
 * From this point on, only fixes, tests, documentation changes on the release branch - no new development.
@@ -20,15 +25,17 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
   * Versioning is incremented in all the appropriate files.
   * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs.
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
-3. **Active Release Branch Testing**
+3. **Active Release Branch Work and Testing**
 * Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
-* Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation.
+* Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation builds.
+* Work as per the release punch list, compiled during step 0, is ongoing. All commits are now to the release branch. The punch list is updated (daily) according to progress.
 4. **API Change Spreadsheet**
 * Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled.
 * A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
-5. **Release Notes and Known Bugs**
-* A google doc is created to collect release notes from all contributing developers.
-* Based on the nightly reports, the list of known bugs is compiled under the same google doc.
+5. **Known Bugs and Release Notes**
+* A google doc is created to collect and review Known Bugs and Release Notes.
+* The Known Bugs are compiled based on the nightly reports, and potentially carried forward from the previous release.
+* The Release Note are compiled from the original status / punch list spread sheet where developers provided a first version of Release Notes for each major contribution.
 * A call is scheduled with all contributing developers to review release notes and known bugs.
 * Release notes and known bugs are listed on the GitHub release tag page (example), added to the master list of all releases (see how to change the ESMF web site). Also sent out to the esmf_info email list during Release Announcement, see below.
 * The "Docs to Markdown" Google Doc Add-on provides a convenient way to convert and copy sections (with active links, etc.) from the google doc (RNs, KBs) to HTML and MD.
@@ -103,7 +110,7 @@ The release procedures outlined above assume that the following artifacts are ge
 * “Public API Not Tested” reports (Fortran and C) from a designated build platform. (need link to script, should be available in container)
 * Raw diffs of reference document API sections providing info for API change set.
 
-### Release Time Tables
+### Releases Time Table
 
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
