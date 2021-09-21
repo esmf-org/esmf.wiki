@@ -106,9 +106,14 @@ The release procedures outlined above assume that the following artifacts are ge
 * Library regression test reports across a set of test platforms.
 * NUOPC prototype regression test reports across a set of test platforms.
 * RegridWeightGen with BFB regression test reports across a set of test platforms. For this the RegridWeightGen used should be from extended-tests tag of the previous release. This version of the RegridWeightGen is then used (1) to generated the baseline weight files using an ESMF installation with the previous release tag, and (2) the new release weight files with an ESMF installation with the new release tag.
+
+### CI Generated Artifacts
+These artifacts are generated via CircleCI (https://app.circleci.com/pipelines/github/esmf-org/esmf).
 * Build of all documentation from a designated build platform.
-* “Public API Not Tested” reports (Fortran and C) from a designated build platform. (need link to script, should be available in container)
-* Raw diffs of reference document API sections providing info for API change set.
+* Test coverage reports (“Public API Not Tested” in Fortran and C) - must approve this job manually in CircleCI
+* API change reports (raw diffs of reference document API sections providing info for API change set.) - must approve this job manually in CircleCI
+
+
 
 ### Releases Time Table
 
