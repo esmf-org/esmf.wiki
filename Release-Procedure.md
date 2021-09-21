@@ -42,6 +42,8 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Read and update the ESMPy README and __init__.py.
 * Search for html links to update.
 * Update the "Installation" section of the documentation to use the current release tag.
+* (NOTE: See ESMPy release procedure: https://github.com/esmf-org/esmf/wiki/ESMPy-Release-Procedure)
+
 8. **Update Versioning and Bundled Documentation**
 * Put a beta snapshot tag on release/X.Y.0 branch. This is a good point to merge changes back to develop.
 * All versioning in code and docs needs to indicate X.Y.0 without snapshot suffix.
