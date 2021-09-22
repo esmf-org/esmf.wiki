@@ -7,7 +7,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 ### Major/Minor Release Procedure
 0. **Taking Stock, Release Notes, Punch List**
 * A google spreadsheet is created under shared drive https://drive.google.com/drive/u/0/folders/0AG117Jtcd5nqUk9PVA, in a directory named "Release-X.Y.0".
-* Every developer that has made contributions to ESMF since the last release, that have been merged into the develop branch, fills in the current status into the shared spreadsheet.
+* Every developer that has made contributions to ESMF since the last release, that either have been merged into the develop branch or are close to being ready for merge into develop, fills in the current status into the shared spreadsheet.
 * There should be one line per major contribution, with columns for the associated Release Note and the current status. 
 * The current status entry needs to have enough details to indicate whether the feature is either completed, or is only partially completed but usable, or not yet usable at all. It should further indicate how much work is still needed for full completion.
 * A call is scheduled with all contributing developers to review the status spreadsheet. Rows are marked in a way to allow the spreadsheet to be used as a punch list for guidance in wrapping up the release.
