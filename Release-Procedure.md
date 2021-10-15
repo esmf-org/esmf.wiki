@@ -128,8 +128,8 @@ These artifacts are generated via [CircleCI](https://app.circleci.com/pipelines/
 | *8.2.0*       |               |             |            |
 | Cut Freeze    | 10/05/21      | 10/01/21    | ESMF_8_2_0_beta_snapshot_21          |
 | Branch Cut    | 10/07/21      | 10/05/21    | ESMF_8_2_0_beta_snapshot_21          |
-| Release Tag   | 10/14/21      |             |            |
-| Release       | 10/21/21      |             |            |
+| Release Tag   | ~~10/14/21~~ 10/21/21       |             |            |
+| Release       | ~~10/21/21~~ 10/28/21       |             |            |
 | *8.1.1*       |               |             |            |
 | Release       | 04/23/21      | 04/23/21    | ESMF_8_1_1 |
 | *8.1.0*       |               |             |            |
