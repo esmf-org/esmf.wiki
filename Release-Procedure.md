@@ -32,7 +32,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation builds.
 * Work as per the release punch list, compiled during step 0, is ongoing. All commits are now to the release branch. The punch list is updated (daily) according to progress.
 4. **API Change Spreadsheet**
-* TODO: A first version of the API-change sheet needs to be compiled right after branch cut.
+* TODO: A first version of the API-change sheet needs to be compiled right after branch cut and reviews for potential code changes necessary.
 * Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled.
 * A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
 5. **Known Bugs and Release Notes**
