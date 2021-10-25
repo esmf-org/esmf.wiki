@@ -61,7 +61,6 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * The supported platform table in userdoc (build/doc/user_arch.tex) is updated to point to online version of the table for this release.
 * Make sure all the ESMPy changes required for the release are made under src/addon/ESMPy. Specifically this affects any version specific documentation.
 9. **Squash Merge and Release Tag**
-* Put a last beta snapshot tag on release/X.Y.0 branch.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is squash merged into main for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag ESMF_X_Y_0.
