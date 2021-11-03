@@ -17,7 +17,7 @@ A good way to work on the UFS code is to use the "RT" regression test framework.
     - Use the build.sh script to build. This is executed from the top level `ufs-weather-model` directory.
       - E.g. to build the executable for the 'cpld_bmark_p7' test, the build command is:<br>
 `env CMAKE_FLAGS='-DAPP=S2SW -DCCPP_SUITES=FV3_GFS_v16_coupled_nsstNoahmpUGWPv1' ./build.sh`
-    - Subsequent re-builds of the executable, e.g. after changing any of the UFS source files, only require make to be called directly from within the build sub-directory.
+    - Subsequent re-builds of the executable, e.g. after changing any of the UFS source files, are done using the same command. This only rebuilds the minimum required files.
   - Manually re-running a test case
     - The manually built executable is named `ufs_model`, and is located under the `./build sub-directory`. In order to use it from the RUNDIR, either copy it, renaming it to the expected executable name (e.g. fv3.exe), or modify the `job_card` to reference the appropriate executable.
      - Then, from within the RUNDIR, submit the job via `sbatch job_card`.
