@@ -1,5 +1,14 @@
 ## Testing
 
+### Automated Cross-Platform Test Results Collection
+
+(brief info on where to find the test results and how to use the summary tables)
+
+### Adding a New Machine the Automated Testing
+
+(brief info on the steps needed to set up a new test machine - including creating a new config yaml file, run script, testing it, and setting up a cron job to run on the machine)
+
+
 ### Kinds of ESMF Tests
 
 1.  *Library unit and system tests* are included in the library source code itself and can be run through the ESMF build system after the library is built.
