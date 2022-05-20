@@ -27,12 +27,22 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
   * Versioning is incremented in all the appropriate files. (Need list of files here. Include src/addon/ESMPy/setup.py)
   * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs.
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
+* Nightly testing for the release/X.Y.0 branch is enabled (in addition to develop) under all machine configurations at https://github.com/esmf-org/esmf-test-scripts/tree/main/config
+* Check test coverage:
+  * Approve the "should-run-test-coverage" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
+  * Inspect release/X.Y.0/platform_independent/test_coverage under https://github.com/esmf-org/esmf-test-artifacts
+  * If there are any ESMF or ESMC methods not tested, add items for them onto the "Taking Stock" sheet to be dealt with.
+* A first version of the API-change sheet is compiled:
+  * Approve the "should-run-api-change" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
+  * Use the artifacts at release/X.Y.0/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate a first version of the API-change sheet for the release.
+  * Review and decide if there are potential code changes necessary before the release.
 3. **Active Release Branch Work and Testing**
 * Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
 * Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation builds.
 * Work as per the release punch list, compiled during step 0, is ongoing. All commits are now to the release branch. The punch list is updated (daily) according to progress.
 4. **API Change Spreadsheet**
-* TODO: A first version of the API-change sheet needs to be compiled right after branch cut and reviews for potential code changes necessary.
+* Approve the "should-run-api-change" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
+* Use the artifacts at release/X.Y.0/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate the API-change sheet for the release.
 * Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled.
 * A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
 5. **Known Bugs and Release Notes**
