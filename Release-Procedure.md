@@ -24,7 +24,16 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
 * Release branch release/X.Y.0 is created from develop.
 * The develop branch is immediately unfrozen and development work toward the next release (X.Y+1.0) commences.
-  * Versioning is incremented in all the appropriate files. (Need list of files here. Include src/addon/ESMPy/setup.py)
+  * Versioning is incremented in all the appropriate files:
+     * src/Infrastructure/Util/include/ESMC_Macros.h
+     * src/Infrastructure/Util/src/ESMF_UtilTypes.F90
+     * src/doc/ESMF_usrdoc.ctex
+     * src/doc/ESMF_refdoc.ctex
+     * src/doc/ESMC_crefdoc.ctex
+     * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
+     * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
+     * src/addon/ESMPy/README.md
+     * src/addon/ESMPy/setup.py
   * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs.
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
 * Nightly testing for the release/X.Y.0 branch is enabled (in addition to develop) under all machine configurations at https://github.com/esmf-org/esmf-test-scripts/tree/main/config
@@ -36,6 +45,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
   * Approve the "should-run-api-change" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
   * Use the artifacts at release/X.Y.0/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate a first version of the API-change sheet for the release.
   * Review and decide if there are potential code changes necessary before the release.
+
 3. **Active Release Branch Work and Testing**
 * Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
 * Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation builds.
@@ -125,6 +135,8 @@ The release procedures outlined above assume that the following artifacts are ge
 * Library regression test reports across a set of test platforms.
 * NUOPC prototype regression test reports across a set of test platforms.
 * RegridWeightGen with BFB regression test reports across a set of test platforms. For this the RegridWeightGen used should be from extended-tests tag of the previous release. This version of the RegridWeightGen is then used (1) to generated the baseline weight files using an ESMF installation with the previous release tag, and (2) the new release weight files with an ESMF installation with the new release tag.
+
+To activate/deactivate specific branches for each of the nightly testing platforms, edit the respective *.yaml file under https://github.com/esmf-org/esmf-test-scripts/tree/main/config. Changes pushed to this repo will be picked up automatically by each platform.
 
 ### CI Generated Artifacts
 These artifacts are generated via [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf).
