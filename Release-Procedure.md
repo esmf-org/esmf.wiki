@@ -32,7 +32,6 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
      * src/doc/ESMC_crefdoc.ctex
      * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
      * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
-     * src/addon/ESMPy/README.md
      * src/addon/ESMPy/setup.py
   * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs.
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
