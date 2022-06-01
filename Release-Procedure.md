@@ -53,7 +53,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 4. **API Change Spreadsheet**
 * Approve the "should-run-api-change" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
 * Use the artifacts at release/X.Y.0/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate the API-change sheet for the release.
-* Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled.
+* Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled (i.e. a new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0).
 * A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
 
 5. **Known Bugs and Release Notes**
