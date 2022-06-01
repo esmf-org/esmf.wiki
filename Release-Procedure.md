@@ -49,11 +49,13 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
 * Developers continue fixing outstanding issues indicated by regression testing, “Public API Not Tested” reports, and documentation builds.
 * Work as per the release punch list, compiled during step 0, is ongoing. All commits are now to the release branch. The punch list is updated (daily) according to progress.
+
 4. **API Change Spreadsheet**
 * Approve the "should-run-api-change" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
 * Use the artifacts at release/X.Y.0/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate the API-change sheet for the release.
 * Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled.
 * A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
+
 5. **Known Bugs and Release Notes**
 * A google doc is created to collect and review Known Bugs and Release Notes.
 * The Known Bugs are compiled based on the nightly reports, and potentially carried forward from the previous release.
@@ -61,11 +63,13 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * A call is scheduled with all contributing developers to review release notes and known bugs.
 * Release notes and known bugs are listed on the GitHub release tag page (example), added to the master list of all releases (see how to change the ESMF web site). Also sent out to the esmf_info email list during Release Announcement, see below.
 * The "Docs to Markdown" Google Doc Add-on provides a convenient way to convert and copy sections (with active links, etc.) from the google doc (RNs, KBs) to HTML and MD.
+
 6. **Applications Testing**
 * A spreadsheet is created, listing all of the applications available for testing, and the associated team member.
 * A snapshot tag on the release branch is identified as the release candidate.
 * Applications are tested with the release candidate tag.
 * Any issues encountered during applications testing are discussed on core. This might trigger an effort to fix the issue, leading to an updated release candidate. Alternatively it might be carried as a known bug for this release.
+
 7. **ESMPy**
 * Run the "slow" and "data" tests i.e. nosetests -vs -a "slow, data"
 * Read and update the ESMPy README and __init__.py.
@@ -74,11 +78,19 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * (NOTE: See ESMPy release procedure: https://github.com/esmf-org/esmf/wiki/ESMPy-Release-Procedure)
 
 8. **Update Versioning and Bundled Documentation**
-* Put a beta snapshot tag on release/X.Y.0 branch. This is a good point to merge changes back to develop.
-* All versioning in code and docs needs to indicate X.Y.0 without snapshot suffix.
+* Put a "last" beta snapshot tag on release/X.Y.0 branch. This is a good point to merge changes back to develop.
+* Change all versioning in code and docs to indicate X.Y.0 without snapshot suffix. The affected files are:
+     * src/Infrastructure/Util/include/ESMC_Macros.h
+     * src/Infrastructure/Util/src/ESMF_UtilTypes.F90
+     * src/doc/ESMF_usrdoc.ctex
+     * src/doc/ESMF_refdoc.ctex
+     * src/doc/ESMC_crefdoc.ctex
+     * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
+     * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
 * This affects Fortran and C refdoc, userdoc, and NUOPC refdoc.
 * The supported platform table in userdoc (build/doc/user_arch.tex) is updated to point to online version of the table for this release.
 * Make sure all the ESMPy changes required for the release are made under src/addon/ESMPy. Specifically this affects any version specific documentation.
+
 9. **Merge into 'main' and Release Tag**
 * Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
