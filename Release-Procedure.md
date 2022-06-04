@@ -88,7 +88,6 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
      * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
      * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
 * This affects Fortran and C refdoc, userdoc, and NUOPC refdoc.
-* The supported platform table in userdoc (build/doc/user_arch.tex) is updated to point to online version of the table for this release.
 * Make sure all the ESMPy changes required for the release are made under src/addon/ESMPy. Specifically this affects any version specific documentation.
 
 9. **Merge into 'main' and Release Tag**
