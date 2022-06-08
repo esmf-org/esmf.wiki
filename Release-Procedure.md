@@ -6,7 +6,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 
 ### Major/Minor Release Procedure
 0. **Taking Stock, Release Notes, Punch List**
-* Add a new tab "x.Y.0" under the "Taking Stock" spreadsheet: https://docs.google.com/spreadsheets/d/1jrW6YKMAXHonPtFIQqgf1xYz271BhvSdyg0LYxyN7D8/edit#gid=671239475
+* Add a new tab "X.Y.0" under the "Taking Stock" spreadsheet: https://docs.google.com/spreadsheets/d/1jrW6YKMAXHonPtFIQqgf1xYz271BhvSdyg0LYxyN7D8/edit#gid=671239475
 * Every developer that has made contributions to ESMF since the last release, that either have been merged into the develop branch or are close to being ready for merge into develop, fills in the current status into the shared spreadsheet.
 * There should be one line per major contribution, with columns for the associated Release Note and the current status. 
 * The current status entry needs to have enough details to indicate whether the feature is either completed, or is only partially completed but usable, or not yet usable at all. It should further indicate how much work is still needed for full completion.
@@ -164,6 +164,12 @@ These artifacts are generated via [CircleCI](https://app.circleci.com/pipelines/
 
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
+| **8.4.0**     |               |             |            |
+| Cut Freeze    | 09/29/22      |             |            |
+| Branch Cut    | 10/06/22      |             |            |
+| Last Beta Tag | 10/13/22      |             |            |
+| Release Tag   | 10/20/22      |             |            |
+| Release       | 10/27/22      |             |            |
 | **8.3.0**     |               |             |            |
 | Cut Freeze    | ~~03/17/22~~ ~~03/24/22~~ 05/18/22 | 05/18/22 | v8.3.0b16 |
 | Branch Cut    | ~~03/24/22~~ ~~03/31/22~~ 05/20/22 | 05/19/22 | v8.3.0b16 |
