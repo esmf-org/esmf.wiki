@@ -175,7 +175,7 @@ These artifacts are generated via [CircleCI](https://app.circleci.com/pipelines/
 | Branch Cut    | ~~03/24/22~~ ~~03/31/22~~ 05/20/22 | 05/19/22 | v8.3.0b16 |
 | Last Beta Tag | ~~03/31/22~~ ~~04/07/22~~ 05/31/22 | 06/03/22 | v8.3.0b17 |
 | Release Tag   | ~~04/07/22~~ ~~04/12/22~~ 06/02/22 | 06/06/22 | v8.3.0    |
-| Release       | ~~04/14/22~~ 06/03/22|             |            |
+| Release       | ~~04/14/22~~ 06/03/22              | 06/08/22 | v8.3.0    |
 | **8.2.0**     |               |             |            |
 | Cut Freeze    | 10/05/21      | 10/01/21    | ESMF_8_2_0_beta_snapshot_21          |
 | Branch Cut    | 10/07/21      | 10/05/21    | ESMF_8_2_0_beta_snapshot_21          |
