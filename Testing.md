@@ -1,12 +1,14 @@
 ## Testing
 
-### Automated Cross-Platform Test Results Collection
+### Nightly Test Results
 
-(brief info on where to find the test results and how to use the summary tables)
+ESMF is tested on many platforms and compiler combinations on a nightly basis. Go here to view the latest test results:
+http://earthsystemmodeling.org/esmf-test-summary/
 
 ### Adding a New Machine the Automated Testing
 
-(brief info on the steps needed to set up a new test machine - including creating a new config yaml file, run script, testing it, and setting up a cron job to run on the machine)
+Visit the [esmf-test-scripts README](https://github.com/esmf-org/esmf-test-scripts/tree/main/python_scripts#readme) file for a description of how to configure a new machine and deploy the test system to collect results on a nightly basis.
+
 
 
 ### Kinds of ESMF Tests
