@@ -44,7 +44,7 @@ git clone https://github.com/ESCOMP/ESCOMP-Containers.git
 
 # build the image
 # <ESMF_TAG> is a branch or tag of the esmf repo
-docker build -t "esmf/esmpy-doc:<ESMF_TAG>" --file "ESCOMP-Containers/ESMF/doc/esmpy-doc/Dockerfile" --build-arg ESMF_BRANCH=<ESMF_TAG> --no-cache .
+docker build -t "esmf/esmpy-doc:<ESMF_TAG>" --file "ESCOMP-Containers/ESMF/doc/esmpy-doc/Dockerfile" --build-arg ESMF_BRANCH=<ESMF_TAG> --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
 
 # copy the generated docs out of the container to a local directory
 docker run -v </path/to/working/dir>:/host-machine esmf/esmpy-doc:<ESMF_TAG> cp -r /artifacts /host-machine
