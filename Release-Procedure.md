@@ -131,8 +131,18 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 ### Patch Release Procedure
 1. **Patch Branch Cut**
 * Patch branch patch/X.Y.Z is created from main, starting at release tag ESMF_X_Y_0.
+* Cherry-pick relevant fixes already made under develop. One specific commit that always should be picked is the API-change baseline version change , which modifies TAG1 in .circleci/config.yaml!!
+* Bump versioning into X.Y.Z beta snapshot phase, and tag as vX.Y.Zb00.
 2. **Active Patch Branch Testing**
 * Nightly artifact generation (see end of page) is activated for patch/X.Y.Z.
+* Check test coverage:
+  * Approve the "should-run-test-coverage" for patch/X.Y.Z under https://app.circleci.com/pipelines/github/esmf-org/esmf
+  * Inspect patch/X.Y.Z/platform_independent/test_coverage under https://github.com/esmf-org/esmf-test-artifacts
+  * If there are any ESMF or ESMC methods not tested, add items for them onto the "Taking Stock" sheet to be dealt with.
+* A first version of the API-change sheet is compiled:
+  * Approve the "should-run-api-change" for patch/X.Y.Z under https://app.circleci.com/pipelines/github/esmf-org/esmf
+  * Use the artifacts at patch/X.Y.Z/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate a first version of the API-change sheet for the release.
+  * Review and decide if there are potential code changes necessary before the release.
 3. **Patch Work**
 * Developers merge fixes from develop branch or implement on patch/X.Y.Z.
 * Any fix implemented directly on patch/X.Y.Z must be considered for back merging into develop.
