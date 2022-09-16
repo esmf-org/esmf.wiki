@@ -158,16 +158,20 @@ The release procedures outlined above assume that the following artifacts are ge
 
 To activate/deactivate specific branches for each of the nightly testing platforms, edit the respective *.yaml file under https://github.com/esmf-org/esmf-test-scripts/tree/main/config. Changes pushed to this repo will be picked up automatically by each platform.
 
-### CI Generated Artifacts
-These artifacts are generated via [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf).
-* Build of all documentation from a designated build platform.
+### GitHub Actions Generated Artifacts
+These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/esmf/actions).
+* Build ESMF Docs (ProTeX docs for ESMF/NUOPC)
+   * Automatically approved for each push, but can also be manually triggered.
+   * Automatically pushes generated artifacts to https://github.com/esmf-org/esmf-org.github.io.
+* Build ESMPy Docs (Sphinx doc for ESMPy)
+   * Automatically approved for each push, but can also be manually triggered.
+   * Automatically pushes generated artifacts to https://github.com/esmf-org/esmpy_doc.
 * Test coverage reports
-   * must approve this job manually in [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf).
-   * automatically pushed to [esmf-test-artifacts](https://github.com/esmf-org/esmf-test-artifacts/tree/main/develop/platform_independent/test_coverage)
+   * Must manually trigger this job: https://github.com/esmf-org/esmf/actions/workflows/test-coverage.yml.
+   * Must manually download the artifacts of this job from the specific GitHub Action workflow instance.
 * API change reports 
-   * must approve this job manually in [CircleCI](https://app.circleci.com/pipelines/github/esmf-org/esmf).
-   * automatically pushed to [esmf-test-artifacts](https://github.com/esmf-org/esmf-test-artifacts/tree/main/develop/platform_independent/api_change)
-
+   * Must manually trigger this job: https://github.com/esmf-org/esmf/actions/workflows/api-change.yml.
+   * Must manually download the artifacts of this job from the specific GitHub Action workflow instance.
 
 
 ### Releases Time Table
