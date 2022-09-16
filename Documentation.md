@@ -17,10 +17,10 @@ The CircleCI job about uses a set of Docker images that include all the dependen
 cd </path/to/working/dir>
 
 # get docker image recipe for building docs
-git clone https://github.com/ESCOMP/ESCOMP-Containers.git
+git clone https://github.com/esmf-org/esmf-containers.git
 
 # build the image  (set ESMF_BRANCH to desired branch from which to build docs)
-docker build -t "esmf/esmf-doc:develop" --file "ESCOMP-Containers/ESMF/doc/esmf-doc/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
+docker build -t "esmf/esmf-doc:develop" --file "esmf-containers/build-esmf-docs/esmf/Dockerfile" --build-arg ESMF_BRANCH="develop" --build-arg  --no-cache .
 
 # copy the generated docs out of the container to a local directory
 docker run -v </path/to/working/dir>:/host-machine esmf/esmf-doc:develop cp -r /artifacts /host-machine
@@ -40,11 +40,11 @@ ESMPy documentation can be built in a similar way as ESMF documentation using Do
 cd </path/to/working/dir>
 
 # get docker image recipe for building docs
-git clone https://github.com/ESCOMP/ESCOMP-Containers.git
+git clone https://github.com/esmf-org/esmf-containers.git
 
 # build the image
 # <ESMF_TAG> is a branch or tag of the esmf repo
-docker build -t "esmf/esmpy-doc:<ESMF_TAG>" --file "ESCOMP-Containers/ESMF/doc/esmpy-doc/Dockerfile" --build-arg ESMF_BRANCH=<ESMF_TAG> --build-arg DOCKER_NAMESPACE="esmf" --no-cache .
+docker build -t "esmf/esmpy-doc:<ESMF_TAG>" --file "esmf-containers/build-esmf-docs/esmpy/Dockerfile" --build-arg ESMF_BRANCH=<ESMF_TAG> --build-arg --no-cache .
 
 # copy the generated docs out of the container to a local directory
 docker run -v </path/to/working/dir>:/host-machine esmf/esmpy-doc:<ESMF_TAG> cp -r /artifacts /host-machine
