@@ -33,16 +33,17 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
      * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
      * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
      * src/addon/ESMPy/setup.py
-  * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs.
+  * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs. (REMOVE THIS ITEM ONCE .circleci DIR REMOVED!)
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
 * Nightly testing for the release/X.Y.0 branch is enabled (in addition to develop) under all machine configurations at https://github.com/esmf-org/esmf-test-scripts/tree/main/config
 * Check test coverage:
-  * Approve the "should-run-test-coverage" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
-  * Inspect release/X.Y.0/platform_independent/test_coverage under https://github.com/esmf-org/esmf-test-artifacts
+  * Run the [Test Coverage](https://github.com/esmf-org/esmf/actions/workflows/test-coverage.yml) GitHub Action, selecting the release branch.
+  * Download the generated artifacts from the workflow instance, and inspect for uncovered methods.
   * If there are any ESMF or ESMC methods not tested, add items for them onto the "Taking Stock" sheet to be dealt with.
 * A first version of the API-change sheet is compiled:
-  * Approve the "should-run-api-change" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
-  * Use the artifacts at release/X.Y.0/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate a first version of the API-change sheet for the release.
+  * Run the [Generate API changes](https://github.com/esmf-org/esmf/actions/workflows/api-change.yml) GitHub Action, selecting the release branch against the last release tag.
+  * Download the generated artifacts from the workflow instance, and compile a first version of the API-change sheet for the release. This is a manual process. (Ryan is the expert!)
+  * A new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this release.
   * Review and decide if there are potential code changes necessary before the release.
 
 3. **Active Release Branch Work and Testing**
@@ -51,9 +52,9 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Work as per the release punch list, compiled during step 0, is ongoing. All commits are now to the release branch. The punch list is updated (daily) according to progress.
 
 4. **API Change Spreadsheet**
-* Approve the "should-run-api-change" for release/X.Y.0 under https://app.circleci.com/pipelines/github/esmf-org/esmf
-* Use the artifacts at release/X.Y.0/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate the API-change sheet for the release.
-* Using a custom script (need link to script, should be available in container), the API change spreadsheet is compiled (i.e. a new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0).
+* Run the [Generate API changes](https://github.com/esmf-org/esmf/actions/workflows/api-change.yml) GitHub Action, selecting the release branch against the last release tag.
+* Download the generated artifacts from the workflow instance, and compile a first version of the API-change sheet for the release. This is a manual process. (Ryan is the expert!)
+* Update the tab under https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this release.
 * A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
 
 5. **Known Bugs and Release Notes**
@@ -131,18 +132,19 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 ### Patch Release Procedure
 1. **Patch Branch Cut**
 * Patch branch patch/X.Y.Z is created from main, starting at release tag ESMF_X_Y_0.
-* Cherry-pick relevant fixes already made under develop. One specific commit that always should be picked is the API-change baseline version change , which modifies TAG1 in .circleci/config.yaml!!
+* Cherry-pick relevant fixes already made under develop.
 * Bump versioning into X.Y.Z beta snapshot phase, and tag as vX.Y.Zb00.
 2. **Active Patch Branch Testing**
 * Nightly artifact generation (see end of page) is activated for patch/X.Y.Z.
 * Check test coverage:
-  * Approve the "should-run-test-coverage" for patch/X.Y.Z under https://app.circleci.com/pipelines/github/esmf-org/esmf
-  * Inspect patch/X.Y.Z/platform_independent/test_coverage under https://github.com/esmf-org/esmf-test-artifacts
+  * Run the [Test Coverage](https://github.com/esmf-org/esmf/actions/workflows/test-coverage.yml) GitHub Action, selecting the patch branch.
+  * Download the generated artifacts from the workflow instance, and inspect for uncovered methods.
   * If there are any ESMF or ESMC methods not tested, add items for them onto the "Taking Stock" sheet to be dealt with.
 * A first version of the API-change sheet is compiled:
-  * Approve the "should-run-api-change" for patch/X.Y.Z under https://app.circleci.com/pipelines/github/esmf-org/esmf
-  * Use the artifacts at patch/X.Y.Z/platform_independent/api_change under https://github.com/esmf-org/esmf-test-artifacts to generate a first version of the API-change sheet for the release.
-  * Review and decide if there are potential code changes necessary before the release.
+  * Run the [Generate API changes](https://github.com/esmf-org/esmf/actions/workflows/api-change.yml) GitHub Action, selecting the patch branch against the last release tag.
+  * Download the generated artifacts from the workflow instance, and compile a first version of the API-change sheet for the release. This is a manual process. (Ryan is the expert!)
+  * A new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this patch. (Only if there are any changes!!!)
+  * Review and decide if there are potential code changes necessary before the patch is released.
 3. **Patch Work**
 * Developers merge fixes from develop branch or implement on patch/X.Y.Z.
 * Any fix implemented directly on patch/X.Y.Z must be considered for back merging into develop.
