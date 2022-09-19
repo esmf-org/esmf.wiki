@@ -95,13 +95,15 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
 * Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag ESMF_X_Y_0.
-* Note that Git does not actually offer the "-s theirs" strategy, but can be carried out manually via this sequence:
-  * git checkout main
-  * git pull -p
-  * git merge --no-commit -s ours release/X.Y.0
-  * git rm -rf .
-  * git checkout release/X.Y.0 -- .
-  * git commit
+* Note that Git does **not** actually offer the "-s theirs" strategy, but it can be carried out manually via this sequence:
+  ```
+    git checkout main
+    git pull -p
+    git merge --no-commit -s ours release/X.Y.0
+    git rm -rf .
+    git checkout release/X.Y.0 -- .
+    git commit
+  ```
 10. **Release Tag Testing and Collection**
 * Switch nightly testing from release branch to release tag.
 * Start final collection of summary test reports for supported platforms table (online example).
