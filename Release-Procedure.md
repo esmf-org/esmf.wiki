@@ -57,12 +57,12 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * Update the tab under https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this release.
 * A call is scheduled with all contributing developers to review the API change spreadsheet, and to fill in details about each change.
 
-5. **Known Bugs and Release Notes**
-* A google doc is created to collect and review Known Bugs and Release Notes.
-* The Known Bugs are compiled based on the nightly reports, and potentially carried forward from the previous release.
-* The Release Note are compiled from the original status / punch list spread sheet where developers provided a first version of Release Notes for each major contribution.
-* A call is scheduled with all contributing developers to review release notes and known bugs.
-* Release notes and known bugs are listed on the GitHub release tag page (example), added to the master list of all releases (see how to change the ESMF web site). Also sent out to the esmf_info email list during Release Announcement, see below.
+5. **Release Notes and Known Issues**
+* A google doc is created to collect and review Release Notes (RNs) and Known Issues (KIs).
+* The KIs are compiled based on the nightly reports.
+* The RNs are compiled from the original status / punch list spread sheet where developers provided a draft of the wording.
+* A call is scheduled with all contributing developers to review RNs and KIs.
+* RNs and KIs are listed on the GitHub release tag page (example), added to the master list of all releases (see how to change the ESMF web site). Also sent out to the esmf_info email list during Release Announcement, see below.
 * The "Docs to Markdown" Google Doc Add-on provides a convenient way to convert and copy sections (with active links, etc.) from the google doc (RNs, KBs) to HTML and MD.
 
 6. **Applications Testing**
