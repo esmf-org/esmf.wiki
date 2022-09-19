@@ -63,7 +63,7 @@ Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with t
 * The RNs are compiled from the original status / punch list spread sheet where developers provided a draft of the wording.
 * A call is scheduled with all contributing developers to review RNs and KIs.
 * RNs and KIs are listed on the GitHub release tag page (example), added to the master list of all releases (see how to change the ESMF web site). Also sent out to the esmf_info email list during Release Announcement, see below.
-* The "Docs to Markdown" Google Doc Add-on provides a convenient way to convert and copy sections (with active links, etc.) from the google doc (RNs, KBs) to HTML and MD.
+* The "Docs to Markdown" Google Doc Add-on provides a convenient way to convert and copy sections (with active links, etc.) from the google doc (RNs, KIs) to HTML and MD.
 
 6. **Applications Testing**
 * A spreadsheet is created, listing all of the applications available for testing, and the associated team member.
