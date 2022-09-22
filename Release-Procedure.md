@@ -189,7 +189,7 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | Release Tag   | 10/20/22      |             |            |
 | Release       | 10/27/22      |             |            |
 | **8.3.1**     |               |             |            |
-| Release       | 09/20/21      |             | v8.3.1     |
+| Release       | ~~09/20/22~~  | 09/21/22    | v8.3.1     |
 | **8.3.0**     |               |             |            |
 | Cut Freeze    | ~~03/17/22~~ ~~03/24/22~~ 05/18/22 | 05/18/22 | v8.3.0b16 |
 | Branch Cut    | ~~03/24/22~~ ~~03/31/22~~ 05/20/22 | 05/19/22 | v8.3.0b16 |
