@@ -1,5 +1,5 @@
 ### Versioning
-Since version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with the format:  MAJOR.MINOR.PATCH
+Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org/) with the format:  MAJOR.MINOR.PATCH
 * MAJOR release increments indicate substantial new capabilities or, in rare cases, backward incompatibility
 * MINOR release increments indicate addition of backward compatible features
 * PATCH release increments indicate backward compatible bug fixes
@@ -183,7 +183,7 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
 | **8.4.0**     |               |             |            |
-| Cut Freeze    | 09/29/22      |             |            |
+| Cut Freeze    | ~09/29/22~ 10/03/22      |             |            |
 | Branch Cut    | 10/06/22      |             |            |
 | Last Beta Tag | 10/13/22      |             |            |
 | Release Tag   | 10/20/22      |             |            |
