@@ -32,7 +32,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
      * src/doc/ESMC_crefdoc.ctex
      * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
      * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
-     * src/addon/ESMPy/setup.py
+     * src/addon/esmpy/pyproject.toml
   * Update .circleci/config.yml, TAG1 to the current X.Y.0 as the baseline for future API changes diffs. (REMOVE THIS ITEM ONCE .circleci DIR REMOVED!)
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
 * Nightly testing for the release/X.Y.0 branch is enabled (in addition to develop) under all machine configurations at https://github.com/esmf-org/esmf-test-scripts/tree/main/config
@@ -72,7 +72,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * Any issues encountered during applications testing are discussed on core. This might trigger an effort to fix the issue, leading to an updated release candidate. Alternatively it might be carried as a known bug for this release.
 
 7. **ESMPy**
-* Run the "slow" and "data" tests i.e. nosetests -vs -a "slow, data"
+* We are now depending on nightly testing of ESMPy.
 * Read and update the ESMPy README and __init__.py.
 * Search for html links to update.
 * Update the "Installation" section of the documentation to use the current release tag.
@@ -89,7 +89,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
      * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
      * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
 * This affects Fortran and C refdoc, userdoc, and NUOPC refdoc.
-* Make sure all the ESMPy changes required for the release are made under src/addon/ESMPy. Specifically this affects any version specific documentation.
+* Make sure all the ESMPy changes required for the release are made under src/addon/esmpy.
 
 9. **Merge into 'main' and Release Tag**
 * Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
@@ -111,7 +111,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * The Supported Platforms page for the release is assembled. This page contains links to the summary reports hosted on the NCAR server.
 * Basic applications testing is repeated with the release tag. (OPTIONAL!)
 * There could be a delay between the release tag on the main branch, and collecting all the final summary test reports to populate the table. The official release date is determined by sending out the release announcement through the esmf_info list (see item below).
-* Generate the ESMPy documentation and add to the esmpy_doc repo, then update the version string to the next release tag in the ESMPy setup.py.
+* Generate the ESMPy documentation and add to the esmpy_doc repo.
 * The tag on main should trigger the builds of esmf_feedstock and esmpy_feedstock for the ESMPy conda-forge package build, verify this was built successfully.
 11. **Release under GitHub**
 * Create a new release (from release tag) under https://github.com/esmf-org/esmf
