@@ -116,6 +116,20 @@ docker build -t "esmf/api-change:develop" --file "ESCOMP-Containers/ESMF/API_cha
 # copy the generated docs out of the container to a local directory
 # /path/to/working/dir should be an absolute path on your local machine where the .out files will be copied
 docker run -v /path/to/working/dir:/host-machine esmf/api-change:develop cp -r /artifacts /host-machine
+```
 
+### ESMPy
+
+ESMPy testing requires access to data files. These files can be downloaded either from the [ESMF website](http://earthsystemmodeling.org/) using the `make download` command (wget is required), or from a github lfs repository:
 
 ```
+git clone git@github.com:esmf-org/esmf-test-data.git
+```
+
+Note that the large file support is a paid service through github, so this strategy should be reserved for testing environments that require batch job submission, because they require cloning the test data on the login node prior to submitting a job to install and test esmpy on the compute nodes. When using this method for accessing the test data, the following environment variable must be set to the `grids` directory of the clone to `esmf-test-data`:
+```
+export ESMPY_DATA_DIR=<clone-of-esmf-test-data-repo>/grids
+```
+
+
+
