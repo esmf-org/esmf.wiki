@@ -120,7 +120,7 @@ docker run -v /path/to/working/dir:/host-machine esmf/api-change:develop cp -r /
 
 ### ESMPy
 
-ESMPy testing requires access to data files. These files can be downloaded either from the [ESMF website](http://earthsystemmodeling.org/) using the `make download` command (wget is required), or from a github lfs repository:
+ESMPy testing requires access to data files. These files can be downloaded either from the [ESMF website](http://earthsystemmodeling.org/) using the `make download` command (wget is required), or from the [esmf-test-data](https://github.com/esmf-org/esmf-test-data) github lfs repository:
 
 ```
 git clone git@github.com:esmf-org/esmf-test-data.git
