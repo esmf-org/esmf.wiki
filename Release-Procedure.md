@@ -184,7 +184,7 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | **8.4.0**     |               |             |            |
 | Cut Freeze    | 09/29/22      | 10/03/22    | v8.4.0b17  |
 | Branch Cut    | 10/06/22      | 10/15/22    | v8.4.0b20  |
-| Last Beta Tag | ~~10/13/22~~ 10/20/22 |             |            |
+| Last Beta Tag | ~~10/13/22~~ 10/20/22 | 10/23/22  | v8.4.0b21  |
 | Release Tag   | ~~10/20/22~~ 10/27/22 |             |            |
 | Release       | ~~10/27/22~~ 11/03/22 |             |            |
 | **8.3.1**     |               |             |            |
