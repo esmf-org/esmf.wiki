@@ -105,9 +105,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
   ```
 10. **Release Tag Testing and Collection**
 * Switch nightly testing from release branch to release tag.
-* Start final collection of summary test reports for supported platforms table (online example).
-* The test report summary are copied and archived under the NCAR hosted location (see https://github.com/esmf-org/esmf-org.github.io#hosting-data-and-larger-files).
-* The Supported Platforms page for the release is assembled. This page contains links to the summary reports hosted on the NCAR server.
+* Create a new platforms_X_Y_0.md table under esmf-org.github.io/_pages.
 * Basic applications testing is repeated with the release tag. (OPTIONAL!)
 * There could be a delay between the release tag on the main branch, and collecting all the final summary test reports to populate the table. The official release date is determined by sending out the release announcement through the esmf_info list (see item below).
 * Generate the ESMPy documentation and add to the esmpy_doc repo.
