@@ -108,7 +108,7 @@ git push
 
 #### Option (2): Introduce a second merge
 
-If your merge of `feature/mybranch` had significant conflicts, such that redoing the merge would be onerous, you can avoid losing your work by performing an additional merge. This slightly complicates the git history, but still maintains a clean first-parent history (note that this is essentially the same as the [workflow given above for maintaining a clean first-parent history](#Option-(2)-Create-a-temporary-branch-and-merge-that-into-develop)):
+If your merge of `feature/mybranch` had significant conflicts, such that redoing the merge would be onerous, you can avoid losing your work by performing an additional merge. This slightly complicates the git history, but still maintains a clean first-parent history (note that this is essentially the same as the [workflow given above for maintaining a clean first-parent history](#option-2-Create-a-temporary-branch-and-merge-that-into-develop)):
 
 ```
 git checkout -b temporary_develop
