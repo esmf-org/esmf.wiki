@@ -4,6 +4,7 @@
 * [Documentation](Documentation)
 * [Testing](Testing)
 * [Release Procedure](Release-Procedure)
+* [Updating Copyright Year](Updating-Copyright-Year)
 * ESMF-managed machines
   * [Catania](Catania)
 * ESMF web site
