@@ -77,11 +77,11 @@ git push
 If you want to avoid rebasing your changes, you can still maintain a clean first-parent history in this situation by running a few extra commands to effectively pretend that you had been using a separate feature branch all along. This is done by introducing a temporary branch, restoring your local copy of `develop` to match the upstream, then merging your temporary branch into the upstream `develop` (rather than merging the upstream `develop` into your local copy); the commands to do this are:
 
 ```
-git checkout -b temporary_branch
+git checkout -b temporary_branch  # If possible, give this a meaningful name that summarizes the work you are merging
 git checkout develop
 git fetch origin
 git reset --hard origin/develop
-git merge temporary_branch
+git merge temporary_branch  # Give this a helpful merge commit message, summarizing the work you are merging. If your local develop had a collection of miscellaneous commits, you can (for example) copy the result of 'git log --oneline develop..temporary_branch' into your commit message
 git push
 ```
 
@@ -115,7 +115,7 @@ git checkout -b temporary_develop
 git checkout develop
 git fetch origin
 git reset --hard origin/develop
-git merge temporary_develop  # give this a helpful merge commit message, saying which branch you are actually merging and anything else that you included in your original merge commit message
+git merge temporary_develop  # Give this a helpful merge commit message, saying which branch you are actually merging and anything else that you included in your original merge commit message
 git push
 ```
 
