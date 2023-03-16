@@ -180,14 +180,14 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
 | **8.5.0**     |               |             |            |
-| Taking Stock  | 03/23/23      |             |            |
-| Cut Freeze    | 03/30/23      |             |            |
-| Branch Cut    | 04/06/23      |             |            |
-| Last Beta Tag | 04/13/23      |             |            |
-| Release Tag   | 04/20/23      |             |            |
-| Release       | 04/27/23      |             |            |
+| Taking Stock  | ~~03/23/23~~ 04/20/23  |             |            |
+| Cut Freeze    | ~~03/30/23~~ 04/27/23  |             |            |
+| Branch Cut    | ~~04/06/23~~ 05/04/23  |             |            |
+| Last Beta Tag | ~~04/13/23~~ 05/11/23  |             |            |
+| Release Tag   | ~~04/20/23~~ 05/18/23  |             |            |
+| Release       | ~~04/27/23~~ 05/25/23  |             |            |
 | **8.4.1**     |               |             |            |
-| Release       | 03/06/23      |             | v8.4.1     |
+| Release       | 03/06/23      | 03/06/23    | v8.4.1     |
 | **8.4.0**     |               |             |            |
 | Cut Freeze    | 09/29/22      | 10/03/22    | v8.4.0b17  |
 | Branch Cut    | 10/06/22      | 10/15/22    | v8.4.0b20  |
