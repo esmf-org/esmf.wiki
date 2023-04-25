@@ -91,9 +91,9 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * Make sure all the ESMPy changes required for the release are made under src/addon/esmpy.
 
 9. **Merge into 'main' and Release Tag**
-* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag vX.Y.0. Use annotated tag: `tag -a vX.Y.0`
-* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag vX.Y0. Use annotated tag: `tag -a vX.Y.0`
-* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag vX.Y.0. Use annotated tag: `tag -a vX.Y.0`
+* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag vX.Y.0. Use annotated tag: `tag -a vX.Y.0` with commit message `Release X.Y.0`.
+* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag vX.Y0. Use annotated tag: `tag -a vX.Y.0` with commit message `Release X.Y.0`.
+* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag vX.Y.0. Use annotated tag: `tag -a vX.Y.0` with commit message `Release X.Y.0`.
 * Note that Git does **not** actually offer the "-s theirs" strategy, but it can be carried out manually via this sequence:
   ```
     git checkout main
@@ -149,7 +149,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * Any fix implemented directly on patch/X.Y.Z must be considered for back merging into develop.
 4. **Follow "Major/Minor Release Procedure"** starting with item #4.
 * Release tag vX.Y.Z goes directly on patch/X.Y.Z branch.
-* Use annotated tag: `tag -a vX.Y.Z`
+* Use annotated tag: `tag -a vX.Y.Z` with commit message `Patch Release X.Y.Z`.
 * There is no merge onto main branch.
 
 ### Nightly Artifact Generation
