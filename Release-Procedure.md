@@ -91,9 +91,9 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * Make sure all the ESMPy changes required for the release are made under src/addon/esmpy.
 
 9. **Merge into 'main' and Release Tag**
-* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag ESMF_X_Y_0.
-* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag ESMF_X_Y_0.
-* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag ESMF_X_Y_0.
+* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf. Branch main is tagged with the official release tag vX.Y.0. Use annotated tag: `tag -a vX.Y.0`
+* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/nuopc-app-prototypes. Branch main is tagged with the official release tag vX.Y0. Use annotated tag: `tag -a vX.Y.0`
+* Branch release/X.Y.0 is merged into main using "-s theirs" strategy for https://github.com/esmf-org/esmf-extended-tests. Branch main is tagged with the official release tag vX.Y.0. Use annotated tag: `tag -a vX.Y.0`
 * Note that Git does **not** actually offer the "-s theirs" strategy, but it can be carried out manually via this sequence:
   ```
     git checkout main
@@ -130,7 +130,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 
 ### Patch Release Procedure
 1. **Patch Branch Cut**
-* Patch branch patch/X.Y.Z is created from main, starting at release tag ESMF_X_Y_0.
+* Patch branch patch/X.Y.Z is created from main, starting at release tag vX.Y.0.
 * Cherry-pick relevant fixes already made under develop.
 * Bump versioning into X.Y.Z beta snapshot phase, and tag as vX.Y.Zb00.
 2. **Active Patch Branch Testing**
@@ -148,7 +148,8 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * Developers merge fixes from develop branch or implement on patch/X.Y.Z.
 * Any fix implemented directly on patch/X.Y.Z must be considered for back merging into develop.
 4. **Follow "Major/Minor Release Procedure"** starting with item #4.
-* Release tag ESMF_X_Y_Z goes directly on patch/X.Y.Z branch.
+* Release tag vX.Y.Z goes directly on patch/X.Y.Z branch.
+* Use annotated tag: `tag -a vX.Y.Z`
 * There is no merge onto main branch.
 
 ### Nightly Artifact Generation
