@@ -14,8 +14,9 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * The time table for the release is planned out and posted below.
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.0.
-* From this point on, only fixes, tests, documentation changes on the release branch - no new development.
-* After this date, until after the release branch cut and develop branch is unfrozen, all pushes to develop require prior core discussion.
+* From this point on, until after the release branch cut when develop branch is unfrozen:
+  * Only fixes, tests, documentation changes go into develop branch - no new development!
+  * All pushes to develop require prior core discussion, preferably via PR.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
 * This is also the time to take care of the following code clean-up actions:
   * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
@@ -181,12 +182,12 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
 | **8.5.0**     |               |             |            |
-| Taking Stock  | ~~03/23/23~~ ~~04/20/23~~ 05/03/23              | 05/03/23    |            |
-| Cut Freeze    | ~~03/30/23~~ ~~04/27/23~~ ~~05/25/23~~ 06/15/23 |             |            |
-| Branch Cut    | ~~04/06/23~~ ~~05/04/23~~ ~~06/08/23~~ 06/22/23 |             |            |
-| Last Beta Tag | ~~04/13/23~~ ~~05/11/23~~ ~~06/15/23~~ 06/29/23 |             |            |
-| Release Tag   | ~~04/20/23~~ ~~05/18/23~~ ~~06/22/23~~ 07/06/23 |             |            |
-| Release       | ~~04/27/23~~ ~~05/25/23~~ ~~06/29/23~~ 07/13/23 |             |            |
+| Taking Stock  | ~~03/23/23~~ ~~04/20/23~~ 05/03/23                           | 05/03/23    |            |
+| Cut Freeze    | ~~03/30/23~~ ~~04/27/23~~ ~~05/25/23~~ 06/15/23              | 06/28/23    | v8.5.0b25  |
+| Branch Cut    | ~~04/06/23~~ ~~05/04/23~~ ~~06/08/23~~ ~~06/22/23~~ 07/05/23 |             |            |
+| Last Beta Tag | ~~04/13/23~~ ~~05/11/23~~ ~~06/15/23~~ ~~06/29/23~~ 07/10/23 |             |            |
+| Release Tag   | ~~04/20/23~~ ~~05/18/23~~ ~~06/22/23~~ ~~07/06/23~~ 07/13/23 |             |            |
+| Release       | ~~04/27/23~~ ~~05/25/23~~ ~~06/29/23~~ ~~07/13/23~~ 07/20/23 |             |            |
 | **8.4.2**     |               |             |            |
 | Release       | 04/25/23      | 04/25/23    | v8.4.2     |
 | **8.4.1**     |               |             |            |
