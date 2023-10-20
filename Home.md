@@ -1,1 +1,1 @@
-Earth System Modeling Framework wiki
+The Earth System Modeling Framework (ESMF) WIKI is used to document ESMF Core Team internal information and procedures. Use the GitHub menu to the right in order to navigate to the available pages.
