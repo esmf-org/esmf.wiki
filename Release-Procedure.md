@@ -15,7 +15,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 1. **Cut Freeze**
 * The last date by which to merge development work into develop branch for release X.Y.0.
 * From this point on, until after the release branch cut when develop branch is unfrozen:
-  * Only fixes, tests, documentation changes go into develop branch - no new development!
+  * Only fixes, tests, and documentation changes go into develop branch - no new development!
   * All pushes to develop require prior core discussion, preferably via PR.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
 * This is also the time to take care of the following code clean-up actions:
@@ -25,7 +25,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
 * Release branch release/X.Y.0 is created from develop.
 * The develop branch is immediately unfrozen and development work toward the next release (X.Y+1.0) commences.
-  * Versioning is incremented in all the appropriate files:
+  * Versioning on develop is incremented in all the appropriate files:
      * src/Infrastructure/Util/include/ESMC_Macros.h
      * src/Infrastructure/Util/src/ESMF_UtilTypes.F90
      * src/doc/ESMF_usrdoc.ctex
