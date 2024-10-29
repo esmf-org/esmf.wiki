@@ -181,6 +181,13 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 
 | Release/Phase | proposed date | actual date | tag        |
 |---------------|---------------|-------------|------------|
+| **8.8.0**     |               |             |            |
+| Taking Stock  | 12/04/24      |             |https://github.com/orgs/esmf-org/projects/14/views/2?sliceBy%5Bvalue%5D=8.8 |
+| Cut Freeze    | 12/06/24      |             |            |
+| Branch Cut    | 12/11/24      |             |            |
+| Last Beta Tag | 01/06/25      |             |            |
+| Release Tag   | 01/08/25      |             |            |
+| Release       | 01/09/25      |             |            |
 | **8.7.0**     |               |             |            | 
 | Taking Stock  |      ?        |     ?       | (Used a more continuous project board approach so there wasn't really a start date.)           | 
 | Cut Freeze    | ~~06/30/24~~ ~~08/07/24~~ 09/11/24  | 09/11/24  | v8.7.0b14 | 
