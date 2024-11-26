@@ -7,6 +7,7 @@
 * [Updating Copyright Year](Updating-Copyright-Year)
 * ESMF-managed machines
   * [Catania](Catania)
+  * [cgdm-hearhear](cgdm-hearhear)
 * ESMF web site
   * [How to update](https://github.com/esmf-org/esmf-org.github.io#readme)
 * Application Testing
