@@ -1,3 +1,19 @@
+- [Overview](#overview)
+- [Installing spack](#installing-spack)
+- [Installing software with spack](#installing-software-with-spack)
+  - [General notes](#general-notes)
+  - [Installing lmod](#installing-lmod)
+  - [Setting up module-related defaults for spack](#setting-up-module-related-defaults-for-spack)
+  - [Installing gcc and gfortran](#installing-gcc-and-gfortran)
+  - [Installing openmpi and mpich](#installing-openmpi-and-mpich)
+  - [(Re)creating the module files](#recreating-the-module-files)
+  - [Making a module file for clang-gfortran](#making-a-module-file-for-clang-gfortran)
+  - [Installing NetCDF](#installing-netcdf)
+  - [Installing some python things](#installing-some-python-things)
+- [Installing conda](#installing-conda)
+- [Known issues](#known-issues)
+  - [Issues with duplicate rpaths](#issues-with-duplicate-rpaths)
+
 ## Overview
 
 cgdm-hearhear is an M2-based Mac laptop that the ESMF team set up November, 2024. It is set up with spack and modules to facilitate testing multiple compilers and MPI libraries.
