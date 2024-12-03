@@ -10,6 +10,8 @@
   - [Making a module file for clang-gfortran](#making-a-module-file-for-clang-gfortran)
   - [Installing NetCDF](#installing-netcdf)
   - [Installing some python things](#installing-some-python-things)
+  - [Installing other convenience software](#installing-other-convenience-software)
+    - [emacs](#emacs)
 - [Installing conda](#installing-conda)
 - [Known issues](#known-issues)
   - [Issues with duplicate rpaths](#issues-with-duplicate-rpaths)
@@ -306,6 +308,17 @@ spack install py-pyyaml
 This led to duplications of py-pip; I got rid of one with `spack uninstal /bqgtfvr` (to uninstall the one I had installed manually, just leaving the one that got installed in the course of installing pyyaml) (so maybe the first `spack install py-pip` was unnecessary).
 
 Note that I now have two python modules, but the py-pip and py-pyyaml modules are built on python/3.11.9, so that one gets loaded when I load py-pip or py-pyyaml.
+
+### Installing other convenience software
+
+#### emacs
+
+Installed emacs with:
+```
+spack install emacs
+```
+
+Then added `emacs` to the `core_specs` section of `.spack/modules.yaml`.
 
 ## Installing conda
 
