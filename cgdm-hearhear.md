@@ -10,6 +10,7 @@
   - [Making a module file for clang-gfortran](#making-a-module-file-for-clang-gfortran)
   - [Installing NetCDF](#installing-netcdf)
   - [Installing some python things](#installing-some-python-things)
+  - [Installing the OpenMP libraries](#installing-the-openmp-libraries)
   - [Installing other convenience software](#installing-other-convenience-software)
     - [emacs](#emacs)
 - [Installing conda](#installing-conda)
@@ -308,6 +309,14 @@ spack install py-pyyaml
 This led to duplications of py-pip; I got rid of one with `spack uninstal /bqgtfvr` (to uninstall the one I had installed manually, just leaving the one that got installed in the course of installing pyyaml) (so maybe the first `spack install py-pip` was unnecessary).
 
 Note that I now have two python modules, but the py-pip and py-pyyaml modules are built on python/3.11.9, so that one gets loaded when I load py-pip or py-pyyaml.
+
+### Installing the OpenMP libraries
+
+Apple's clang doesn't have support for OpenMP. To get this support we need to install the OpenMP libraries, so that the necessary libraries and header files are available somewhere:
+
+```
+spack install llvm-openmp %apple-clang@=16.0.0-gfortran14.1.0
+```
 
 ### Installing other convenience software
 
