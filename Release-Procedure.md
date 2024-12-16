@@ -183,7 +183,7 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 |---------------|---------------|-------------|------------|
 | **8.8.0**     |               |             |            |
 | Taking Stock  | 12/04/24      |             |https://github.com/orgs/esmf-org/projects/14/views/2?sliceBy%5Bvalue%5D=8.8 |
-| Cut Freeze    | ~~12/06/24~~ 12/13/24 |     |            |
+| Cut Freeze    | ~~12/06/24~~ 12/13/24 | 12/13/24 |       |
 | API review    | ~~12/11/24~~ 12/18/24 |     |            |
 | Branch Cut    | ~~12/12/24~~ 12/20/24 |     |            |
 | Last Beta Tag | 01/06/25      |             |            |
