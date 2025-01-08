@@ -187,7 +187,7 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | API review    | ~~12/11/24~~ 12/18/24 | 12/18/24 | v8.8.0b10 |
 | Branch Cut    | ~~12/12/24~~ 12/20/24 | 12/20/24 | v8.8.0b11 |
 | Last Beta Tag | 01/06/25      | 01/08/25    | v8.8.0b12  |
-| Release Tag   | 01/08/25      |             |            |
+| Release Tag   | 01/08/25      | 01/08/25    | v8.8.0     |
 | Release       | 01/09/25      |             |            |
 | **8.7.0**     |               |             |            | 
 | Taking Stock  |      ?        |     ?       | (Used a more continuous project board approach so there wasn't really a start date.)           | 
