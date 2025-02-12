@@ -33,7 +33,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
      * src/doc/ESMC_crefdoc.ctex
      * src/addon/NUOPC/doc/NUOPC_howtodoc.ctex
      * src/addon/NUOPC/doc/NUOPC_refdoc.ctex
-     * src/addon/esmpy/pyproject.toml
+     * src/addon/esmpy/pyproject.toml (**note the importance of removing "beta" from this version, so it should look like "8.7.0"**)
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
 * Nightly testing for the release/X.Y.0 branch is enabled (in addition to develop) under all machine configurations at https://github.com/esmf-org/esmf-test-scripts/tree/main/config
 * Check test coverage:
