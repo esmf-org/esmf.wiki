@@ -24,7 +24,7 @@
 
 * Compile supported platforms and add to the table on the release page
 
-* Check that version in `src/addon/esmpy/pyproject.toml` is correct
+* Check that version in `src/addon/esmpy/pyproject.toml` is correct; **note the importance of removing "beta" from this version, so it should look like "8.7.0"**
 
 * Compile release notes
   * Run diff between current version and last to verify
