@@ -24,7 +24,7 @@
 
 * Compile supported platforms and add to the table on the release page
 
-* Check that version in `setup.py` is correct
+* Check that version in `src/addon/esmpy/pyproject.toml` is correct
 
 * Compile release notes
   * Run diff between current version and last to verify
