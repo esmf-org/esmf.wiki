@@ -132,8 +132,8 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 ### Patch Release Procedure
 1. **Patch Branch Cut**
 * Patch branch patch/X.Y.Z is created from main, starting at release tag vX.Y.0.
-* Cherry-pick relevant fixes already made under develop.
 * Bump versioning into X.Y.Z beta snapshot phase, and tag as vX.Y.Zb00.
+* Cherry-pick relevant fixes already made under develop.
 2. **Active Patch Branch Testing**
 * Nightly artifact generation (see end of page) is activated for patch/X.Y.Z.
 * Check test coverage:
