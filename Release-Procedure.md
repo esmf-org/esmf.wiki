@@ -21,6 +21,16 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
 * This is also the time to take care of the following code clean-up actions:
   * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
   * Look for and remove any debugging timing regions inside ESMF profiles in the nuopc-app-prototypes.
+* Check test coverage:
+  * Run the [Test Coverage](https://github.com/esmf-org/esmf/actions/workflows/test-coverage.yml) GitHub Action, selecting the release branch.
+  * Download the generated artifacts from the workflow instance, and inspect for uncovered methods.
+  * If there are any ESMF or ESMC methods not tested, add items for them onto the "Taking Stock" sheet to be dealt with.
+* A first version of the API-change sheet is compiled:
+  * Run the [Generate API changes](https://github.com/esmf-org/esmf/actions/workflows/api-change.yml) GitHub Action, selecting the release branch against the last release tag.
+  * Download the generated artifacts from the workflow instance, and compile a first version of the API-change sheet for the release. This is a manual process. (Ryan is the expert!)
+  * A new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this release.
+  * Review and decide if there are potential code changes necessary before the release.
+
 2. **Branch Cut**
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
 * Release branch release/X.Y.0 is created from develop.
@@ -36,15 +46,6 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
      * src/addon/esmpy/pyproject.toml (**note the importance of removing "beta" from this version, so it should look like "8.7.0"**)
 * Same procedure for https://github.com/esmf-org/nuopc-app-prototypes and https://github.com/esmf-org/esmf-extended-tests.
 * Nightly testing for the release/X.Y.0 branch is enabled (in addition to develop) under all machine configurations at https://github.com/esmf-org/esmf-test-scripts/tree/main/config
-* Check test coverage:
-  * Run the [Test Coverage](https://github.com/esmf-org/esmf/actions/workflows/test-coverage.yml) GitHub Action, selecting the release branch.
-  * Download the generated artifacts from the workflow instance, and inspect for uncovered methods.
-  * If there are any ESMF or ESMC methods not tested, add items for them onto the "Taking Stock" sheet to be dealt with.
-* A first version of the API-change sheet is compiled:
-  * Run the [Generate API changes](https://github.com/esmf-org/esmf/actions/workflows/api-change.yml) GitHub Action, selecting the release branch against the last release tag.
-  * Download the generated artifacts from the workflow instance, and compile a first version of the API-change sheet for the release. This is a manual process. (Ryan is the expert!)
-  * A new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this release.
-  * Review and decide if there are potential code changes necessary before the release.
 
 3. **Active Release Branch Work and Testing**
 * Nightly artifact generation (see end of page) is activated for release/X.Y.0 branch.
