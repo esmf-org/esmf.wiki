@@ -26,7 +26,7 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
   * Run the [Generate API changes](https://github.com/esmf-org/esmf/actions/workflows/api-change.yml) GitHub Action, selecting the release branch against the last release tag.
   * Download the generated artifacts from the workflow instance, and compile a first version of the API-change sheet for the release. This is a manual process. (Ryan is the expert!)
   * A new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this release.
-  * Review and decide if there are potential code changes necessary before the release.
+  * Review and decide if there are potential code changes necessary before the branch cut.
 * This is also the time to take care of the following code clean-up actions:
   * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
   * Look for and remove any debugging timing regions inside ESMF profiles in the nuopc-app-prototypes.
