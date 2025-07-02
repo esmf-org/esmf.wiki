@@ -18,9 +18,6 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
   * Only fixes, tests, and documentation changes go into develop branch - no new development!
   * All pushes to develop require prior core discussion, preferably via PR.
 * Regular nightly testing continues on develop. Developers monitor the results daily and fix any major issues. The goal is to ensure develop is suitable for cutting the release branch. This stage should take a maximum of one week.
-* This is also the time to take care of the following code clean-up actions:
-  * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
-  * Look for and remove any debugging timing regions inside ESMF profiles in the nuopc-app-prototypes.
 * Check test coverage:
   * Run the [Test Coverage](https://github.com/esmf-org/esmf/actions/workflows/test-coverage.yml) GitHub Action, selecting the release branch.
   * Download the generated artifacts from the workflow instance, and inspect for uncovered methods.
@@ -30,6 +27,9 @@ Beginning with version 8.0.0, ESMF uses [semantic versioning](https://semver.org
   * Download the generated artifacts from the workflow instance, and compile a first version of the API-change sheet for the release. This is a manual process. (Ryan is the expert!)
   * A new tab is added to https://docs.google.com/spreadsheets/d/1OIV-p6d7D0XWpXQ-4OctZyWD0oomScdhJHDz-2uQGGQ/edit#gid=0 for the API changes of this release.
   * Review and decide if there are potential code changes necessary before the release.
+* This is also the time to take care of the following code clean-up actions:
+  * Look for DEBUG messages in any of the PET* files created by UTest, STests, and Examples. Disable any sections of code that generate DEBUG messages.
+  * Look for and remove any debugging timing regions inside ESMF profiles in the nuopc-app-prototypes.
 
 2. **Branch Cut**
 * The develop branch is tagged one last time with a snapshot for release X.Y.0. All further X.Y.0 snapshot tags on the release branch.
