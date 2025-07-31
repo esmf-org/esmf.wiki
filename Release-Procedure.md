@@ -186,7 +186,7 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | Cut Freeze    | (Add these)   | 06/20/25    | v8.9.0b12  |
 | API review    | 07/02/25      | 07/09/25    | v8.9.0b12  |
 | Branch Cut    | ?             | 07/11/25    | v8.9.0b14  |
-| Last Beta Tag | ?             | 07/31/25    | v8.9.0b13  |
+| Last Beta Tag | ?             | 07/31/25    | v8.9.0b16  |
 | Release Tag   | ?             | ?           | v8.9.0     |
 | Release       | ?             | ?           | v8.9.0     |
 | **8.8.0**     |               |             |            |
