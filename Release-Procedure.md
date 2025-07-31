@@ -184,9 +184,9 @@ These artifacts are generated via [GitHub Actions](https://github.com/esmf-org/e
 | **8.9.0**     |               |             |            |
 | Taking Stock  | 02/19/25      |             |https://github.com/orgs/esmf-org/projects/14/views/2?sliceBy%5Bvalue%5D=8.9.0 |
 | Cut Freeze    | (Add these)   | 06/20/25    | v8.9.0b12  |
-| API review    | 07/02/25      | ?           | v8.9.0b12  |
+| API review    | 07/02/25      | 07/09/25    | v8.9.0b12  |
 | Branch Cut    | ?             | 07/11/25    | v8.9.0b14  |
-| Last Beta Tag | ?             | ?           | ?          |
+| Last Beta Tag | ?             | 07/31/25    | v8.9.0b13  |
 | Release Tag   | ?             | ?           | v8.9.0     |
 | Release       | ?             | ?           | v8.9.0     |
 | **8.8.0**     |               |             |            |
