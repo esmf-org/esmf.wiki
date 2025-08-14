@@ -1,9 +1,32 @@
+- [Overview](#overview)
+- [Initial setup of a directory for installation](#initial-setup-of-a-directory-for-installation)
+- [Installing spack](#installing-spack)
+- [Installing software with spack](#installing-software-with-spack)
+  - [General notes](#general-notes)
+  - [Installing gcc and gfortran](#installing-gcc-and-gfortran)
+  - [Installing openmpi and mpich](#installing-openmpi-and-mpich)
+  - [Installing NetCDF](#installing-netcdf)
+  - [Installing some python things](#installing-some-python-things)
+  - [Installing the OpenMP libraries](#installing-the-openmp-libraries)
+  - [Installing other convenience software](#installing-other-convenience-software)
+    - [emacs](#emacs)
+- [Installing conda](#installing-conda)
+- [Adding some spack loads of important things to my default environment](#adding-some-spack-loads-of-important-things-to-my-default-environment)
+- [Relevant contents of my dot files](#relevant-contents-of-my-dot-files)
+- [Setting things up for ESMF testing](#setting-things-up-for-esmf-testing)
+- [Specifying the packages to use in ESMF testing](#specifying-the-packages-to-use-in-esmf-testing)
+  - [Note on multiple gcc instances](#note-on-multiple-gcc-instances)
+  - [Establishing the environment for a given set of tests: simple method](#establishing-the-environment-for-a-given-set-of-tests-simple-method)
+  - [Establishing the environment for a given set of tests: configuration-based method with a kludge](#establishing-the-environment-for-a-given-set-of-tests-configuration-based-method-with-a-kludge)
+
 ## Overview
-cgdm-fairy is an M1-based Mac that the ESMF team set up August, 2025. It is set up with spack to facilitate testing multiple compilers and MPI libraries.
+cgdm-fairy is an M1-based Mac that the ESMF team set up August, 2025 (work mainly done by Bill Sacks). It is set up with spack to facilitate testing multiple compilers and MPI libraries.
 
 This wiki page documents how this machine was set up.
 
 The starting point for this was something close to a fresh machine. The Apple developer tools were installed, and the NAG compiler was installed (in /opt/NAG, and /usr/local/bin/nagfor; we are not yet leveraging this compiler), but there was nothing installed with either Homebrew or MacPorts.
+
+We have not gotten modules working in a satisfactory way yet. The process we used on [[cgdm-hearhear]] no longer works, at least for the creation of hierarchical modules with lmod, because of changes in how spack handles mixed compiler toolchains (e.g., clang+gfortran) starting with spack v1.0.0. (See also https://github.com/spack/spack/discussions/51027.) So, for now at least, for ESMF testing, we are loading the appropriate environments using `spack load` commands rather than relying on `module load` commands.
 
 ## Initial setup of a directory for installation
 ```
@@ -89,7 +112,7 @@ spack install -j4 netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
 spack install -j4 netcdf-fortran %c,cxx=apple-clang%fortran=gcc ^netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
 ```
 
-And then similar for gcc (note that I explicitly asked for versions of mpi library dependencies that were built using gcc; this was needed in the past, on hearhear, to avoid having spack use mpi library dependencies that were built using clang-gfortran, so I'm assuming it's still needed) (and note that these commands built hdf5 and netcdf using gcc, but reused other dependencies that had already been built using clang-gfortran, except that the netcdf-c~mpi installation also built c-blosc):
+And then similar for gcc (note that I explicitly asked for versions of mpi library dependencies that were built using gcc; this was needed in the past, on [[cgdm-hearhear]], to avoid having spack use mpi library dependencies that were built using clang-gfortran, so I'm assuming it's still needed) (and note that these commands built hdf5 and netcdf using gcc, but reused other dependencies that had already been built using clang-gfortran, except that the netcdf-c~mpi installation also built c-blosc):
 ```
 spack install -j4 netcdf-c%c,cxx=gcc ^openmpi%c,cxx,fortran=gcc
 spack install -j4 netcdf-fortran%c,cxx,fortran=gcc ^netcdf-c%c,cxx=gcc ^openmpi%c,cxx,fortran=gcc
