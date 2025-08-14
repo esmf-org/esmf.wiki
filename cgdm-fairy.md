@@ -1,0 +1,332 @@
+## Overview
+cgdm-fairy is an M1-based Mac that the ESMF team set up August, 2025. It is set up with spack to facilitate testing multiple compilers and MPI libraries.
+
+This wiki page documents how this machine was set up.
+
+The starting point for this was something close to a fresh machine. The Apple developer tools were installed, and the NAG compiler was installed (in /opt/NAG, and /usr/local/bin/nagfor; we are not yet leveraging this compiler), but there was nothing installed with either Homebrew or MacPorts.
+
+## Initial setup of a directory for installation
+```
+sudo mkdir /usr/local/esmf
+sudo chgrp "CIT\CGD ESMF Admins" /usr/local/esmf
+sudo chown sacks /usr/local/esmf
+chmod 775 /usr/local/esmf
+
+# Set the setgid bit so new files/directories inherit the group
+chmod g+s /usr/local/esmf
+```
+
+And then I'm putting the following in my .bashrc:
+```
+# Give group write permissions
+umask 002
+```
+
+Note that I have the following in my .bash_profile:
+```
+# We want to do the same things as are done in .bashrc
+if [ -f ~/.bashrc ]; then source ~/.bashrc; fi
+```
+
+## Installing spack
+I installed spack in `/usr/local/esmf/spack` via the following:
+```
+git clone -c feature.manyFiles=true https://github.com/spack/spack.git
+```
+
+I am using spack at commit `b821076ad78e9468d001393df7e5b36b70604fb6`.
+
+I then added the following to my `.bashrc`:
+```
+. /usr/local/esmf/spack/share/spack/setup-env.sh
+# Put spack configuration settings in a shared location instead of in my home directory
+export SPACK_USER_CONFIG_PATH=/usr/local/esmf/.spack
+```
+
+Note that an alternative to overriding `SPACK_USER_CONFIG_PATH` is to set `export SPACK_DISABLE_LOCAL_CONFIG=true`; that disables use of spack configs in the user's home directory (as well as the system-level spack config), causing spack to instead use the `etc/spack` subdirectory of the spack directory (i.e., within `/usr/local/esmf/spack`). However, it seems slightly better to use this approach, which means that multiple spack installations will share these configurations, the same as they would if we used the default behavior of having them created in `~/.spack`, but now they are also shared between all users who set `SPACK_USER_CONFIG_PATH` as above.
+
+
+## Installing software with spack
+### General notes
+I'm generally building the software stack with clang, only building things with gcc where needed, since in the past I ran into trouble trying to build some lower-level libraries with gcc.
+
+### Installing gcc and gfortran
+```
+spack install -j4 gcc
+spack load gcc
+spack compiler find
+```
+
+### Installing openmpi and mpich
+First installing these mpi libraries with clang-gfortran.
+```
+spack install -j4 openmpi %c,cxx=apple-clang %fortran=gcc
+spack install -j4 mpich %c,cxx=apple-clang %fortran=gcc
+```
+
+And then with gcc. Note that these installations reused the dependencies installed using clang and just built the mpi libraries themselves using gcc. (This is important because some of the dependencies have build issues using gcc - or at least did in the past.) Note also that I needed to have the full specification `%c,cxx,fortran=gcc` rather than just `gcc`: the latter reused the above builds:
+```
+spack install -j4 openmpi %c,cxx,fortran=gcc
+spack install -j4 mpich %c,cxx,fortran=gcc
+```
+
+### Installing NetCDF
+First, with clang-gfortran with openmpi (the explicit compiler dependencies for openmpi may have been unneeded here, but they were needed for the gcc+gfortran builds later, at least in the past, so I'm including them here for symmetry and explicitness; the explicit compiler dependencies on netcdf-c as a dependency of netcdf-fortran may also have been unneeded):
+```
+spack install -j4 netcdf-c%c,cxx=apple-clang ^openmpi%c,cxx=apple-clang%fortran=gcc
+spack install -j4 netcdf-fortran%c,cxx=apple-clang%fortran=gcc ^netcdf-c%c,cxx=apple-clang ^openmpi%c,cxx=apple-clang%fortran=gcc
+```
+
+and with mpich (note that this also installs a new hdf5, since hdf5 depends on the mpi library):
+```
+spack install -j4 netcdf-c%c,cxx=apple-clang ^mpich%c,cxx=apple-clang%fortran=gcc
+spack install -j4 netcdf-fortran%c,cxx=apple-clang%fortran=gcc ^netcdf-c%c,cxx=apple-clang ^mpich%c,cxx=apple-clang%fortran=gcc
+```
+
+and without mpi (note that we need to explicitly specify `^hdf5~mpi` to avoid reusing an already-built hdf5 library that depends on mpi; this forces creating a new version of hdf5 without mpi):
+```
+spack install -j4 netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
+spack install -j4 netcdf-fortran %c,cxx=apple-clang%fortran=gcc ^netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
+```
+
+And then similar for gcc (note that I explicitly asked for versions of mpi library dependencies that were built using gcc; this was needed in the past, on hearhear, to avoid having spack use mpi library dependencies that were built using clang-gfortran, so I'm assuming it's still needed) (and note that these commands built hdf5 and netcdf using gcc, but reused other dependencies that had already been built using clang-gfortran, except that the netcdf-c~mpi installation also built c-blosc):
+```
+spack install -j4 netcdf-c%c,cxx=gcc ^openmpi%c,cxx,fortran=gcc
+spack install -j4 netcdf-fortran%c,cxx,fortran=gcc ^netcdf-c%c,cxx=gcc ^openmpi%c,cxx,fortran=gcc
+
+spack install -j4 netcdf-c%c,cxx=gcc ^mpich%c,cxx,fortran=gcc
+spack install -j4 netcdf-fortran%c,cxx,fortran=gcc ^netcdf-c%c,cxx=gcc ^mpich%c,cxx,fortran=gcc
+
+spack install -j4 netcdf-c~mpi %c,cxx=gcc ^hdf5~mpi %c,cxx=gcc
+spack install -j4 netcdf-fortran %c,cxx,fortran=gcc ^netcdf-c~mpi %c,cxx=gcc ^hdf5~mpi %c,cxx=gcc
+```
+
+### Installing some python things
+
+Python itself was already installed earlier (as a dependency of something else), but the ESMF testing needs some other things:
+
+```
+spack install py-pyyaml
+```
+
+Note that that also installed py-pip, which is another thing needed by ESMF testing.
+
+### Installing the OpenMP libraries
+
+Apple's clang doesn't have support for OpenMP. To get this support we need to install the OpenMP libraries, so that the necessary libraries and header files are available somewhere:
+
+```
+spack install llvm-openmp %c,cxx=apple-clang%fortran=gcc
+```
+
+(Note that this is detected by the nuopc-app-prototypes, in testProtos.sh, so we don't need to do anything to explicitly load this.)
+
+### Installing other convenience software
+
+#### emacs
+
+Installed emacs with:
+```
+spack install emacs
+```
+
+## Installing conda
+
+At least in the past, I had trouble installing conda through spack (I tried both miniconda3 and anaconda3). I didn't retry it this time around, but just stuck with the procedure that worked for me before. Part of my rationale for keeping conda outside of spack is that the two serve similar purposes (as package/environment managers), so it feels natural to have conda installed natively rather than under spack.
+
+Installed miniconda via instructions here: https://docs.anaconda.com/miniconda/install/#quick-command-line-install
+
+Installed in location: `/usr/local/esmf/miniconda3`.
+
+Replied "yes" to the question, "Do you wish to update your shell profile to automatically initialize conda?".
+
+This led to the addition of the following in my `.bash_profile`:
+```bash
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/usr/local/esmf/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/usr/local/esmf/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/usr/local/esmf/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/usr/local/esmf/miniconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+```
+
+Also ran:
+```bash
+conda config --set auto_activate_base false
+```
+
+## Adding some spack loads of important things to my default environment
+
+There are some things I want / need available before starting esmf testing. For example, we need to have pyyaml available before launching the ESMF test scripts.
+
+So I am adding the following to my `.bashrc`:
+```bash
+spack load emacs
+spack load python/sux5uxl
+spack load py-pip/7qlyvxb
+spack load py-pyyaml/hgungzn
+```
+
+## Relevant contents of my dot files
+
+After the above, relevant contents of my dot files are:
+
+`.bash_profile`:
+```bash
+# We want to do the same things as are done in .bashrc
+if [ -f ~/.bashrc ]; then source ~/.bashrc; fi
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/usr/local/esmf/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/usr/local/esmf/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/usr/local/esmf/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/usr/local/esmf/miniconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+```
+
+`.bashrc`:
+```bash
+# Give group write permissions
+umask 002
+
+# --- SPACK STUFF ---
+. /usr/local/esmf/spack/share/spack/setup-env.sh
+# Put spack configuration settings in a shared location instead of in my home directory
+export SPACK_USER_CONFIG_PATH=/usr/local/esmf/.spack
+
+spack load emacs
+spack load python/sux5uxl
+spack load py-pip/7qlyvxb
+spack load py-pyyaml/hgungzn
+```
+
+`.condarc`:
+```bash
+channels:
+  - defaults
+
+auto_activate: false
+```
+
+## Setting things up for ESMF testing
+
+```bash
+mkdir /usr/local/esmf/esmf-testing
+cd /usr/local/esmf/esmf-testing
+git clone git@github.com:esmf-org/esmf-test-scripts.git
+git clone -c feature.manyFiles=true git@github.com:esmf-org/esmf-test-artifacts.git --branch main --single-branch
+cd esmf-test-artifacts
+git checkout -b fairy
+git push -u origin fairy
+
+# I couldn't get the remote fairy branch to appear, so doing the following:
+cd ..
+rm -rf esmf-test-artifacts
+git clone -c feature.manyFiles=true git@github.com:esmf-org/esmf-test-artifacts.git --branch fairy --single-branch
+```
+
+Then added a config file and run script for fairy in the esmf-test-scripts repository.
+
+To set up ESMPy testing, did the following after doing an initial test run:
+```bash
+cd /usr/local/esmf/esmf-testing/gfortran_14.2.0_openmpi_O_develop
+export ESMFMKFILE=`pwd`/esmf/DEFAULTINSTALLDIR/lib/libO/Darwin.gfortran.64.openmpi.default/esmf.mk
+export ESMPY_DATA_NEW_DIR=/usr/local/esmf/esmf-testing/esmf-test-data/grids
+mkdir -p $ESMPY_DATA_NEW_DIR
+cd esmf/src/addon/esmpy
+python -m venv esmpy_venv
+. esmpy_venv/bin/activate
+pip install .
+make download
+deactivate
+rm -r esmpy_venv
+```
+
+And:
+```bash
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+```
+
+## Specifying the packages to use in ESMF testing
+
+### Note on multiple gcc instances
+`spack find -l gcc` shows that there are two instances of `gcc`:
+```
+-- darwin-sequoia-m1 / %c,cxx=apple-clang@17.0.0 ----------------
+qqymykm gcc@14.2.0
+
+-- darwin-sequoia-m1 / no compilers -----------------------------
+kykcamd gcc@14.2.0
+==> 2 installed packages
+```
+
+It appears that all of the important downstream packages that I installed depend on the version listed under "no compilers" (i.e., with hash `kykcamd`). (This is true even for packages built with a combination of apple-clang and gfortran.) Therefore, that is the `gcc` that I am loading in all ESMF testing.
+
+### Establishing the environment for a given set of tests: simple method
+Since we don't currently have modules enabled, an environment can be set up with `spack load` commands. For example, for gcc/gfortran testing with openmpi:
+
+```bash
+# I identified the appropriate hashes via `spack find -l -d`. For example, I found the
+# netcdf-c that depends on this openmpi by doing `spack find -l -d netcdf` and searching
+# for the hash `baycfop` (i.e., the hash of this openmpi).
+#
+# (Note that this cmake is independent of compiler, etc., so we can use this same one for
+# all test configurations.)
+spack load gcc/kykcamd
+spack load openmpi/baycfop
+spack load netcdf-c/fwi4w4n
+spack load netcdf-fortran/etm2w4u
+spack load cmake/tw2cvya
+```
+
+### Establishing the environment for a given set of tests: configuration-based method with a kludge
+The above method requires putting spack loads in the run script, and so only lets us run a single combo per run script. (We could have separate run scripts for each combo, but that would get messy.)
+
+To allow us to test multiple combos, leveraging the test scripts' ability to load the right compilers, mpi libraries, etc. for each combo, we create a bash function in the fairy run script that maps the test scripts' module commands to their equivalent spack commands:
+```bash
+module() {
+   if [[ "$1" == "list" ]]; then
+      # It may or may not be correct to add the extra arguments ("${@:2}"), but for now it
+      # doesn't matter since the "module list" commands don't currently have any extra
+      # arguments
+      spack find --loaded "${@:2}"
+   else
+      # This simple mapping won't work for all commands, but it works for the simple
+      # "module load" commands we need it for.
+      spack "$@"
+   fi
+}
+export -f module
+```
+
+Then we can specify the correct spack packages to use in the fairy config file; here's one snippet of that config file showing an example for gfortran-openmpi:
+```yaml
+  gfortran:
+    versions:
+      14.2.0:
+        compiler: gcc/kykcamd
+        extra_module: cmake/tw2cvya
+        mpi:
+          openmpi:
+            module: openmpi/baycfop
+            mpi_netcdf: netcdf-c/fwi4w4n netcdf-fortran/etm2w4u
+```
+
+This feels less elegant than generalizing the test scripts to allow the generation of spack commands as an alternative to module commands, but this is an easy way to get this working, given the relative similarity of spack and module commands.
