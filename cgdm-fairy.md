@@ -18,6 +18,7 @@
   - [Note on multiple gcc instances](#note-on-multiple-gcc-instances)
   - [Establishing the environment for a given set of tests: simple method](#establishing-the-environment-for-a-given-set-of-tests-simple-method)
   - [Establishing the environment for a given set of tests: configuration-based method with a kludge](#establishing-the-environment-for-a-given-set-of-tests-configuration-based-method-with-a-kludge)
+- [Testing notes](#testing-notes)
 
 ## Overview
 cgdm-fairy is an M1-based Mac that the ESMF team set up August, 2025 (work mainly done by Bill Sacks). It is set up with spack to facilitate testing multiple compilers and MPI libraries.
@@ -353,3 +354,7 @@ Then we can specify the correct spack packages to use in the fairy config file; 
 ```
 
 This feels less elegant than generalizing the test scripts to allow the generation of spack commands as an alternative to module commands, but this is an easy way to get this working, given the relative similarity of spack and module commands.
+
+## Testing notes
+
+As of 2025-08-14, at least some tests are running slowly with mpich (both with gcc+gfortran and with clang+gfortran). This leads to failures in ESMF_ArrayRedistPerfUTest.F90 (which I will probably resolve by turning off performance tests on these combos), as well as just generally slow test turnaround (something like 90 minutes instead of 30; this shows up even as very slow test times for ESMPy tests with 6 or 8 processors).
