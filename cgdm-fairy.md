@@ -18,6 +18,7 @@
   - [Note on multiple gcc instances](#note-on-multiple-gcc-instances)
   - [Establishing the environment for a given set of tests: simple method](#establishing-the-environment-for-a-given-set-of-tests-simple-method)
   - [Establishing the environment for a given set of tests: configuration-based method with a kludge](#establishing-the-environment-for-a-given-set-of-tests-configuration-based-method-with-a-kludge)
+- [Setting up nightly test jobs](#setting-up-nightly-test-jobs)
 - [Testing notes](#testing-notes)
 
 ## Overview
@@ -355,6 +356,47 @@ Then we can specify the correct spack packages to use in the fairy config file; 
 
 This feels less elegant than generalizing the test scripts to allow the generation of spack commands as an alternative to module commands, but this is an easy way to get this working, given the relative similarity of spack and module commands.
 
+## Setting up nightly test jobs
+
+We have found that cron jobs run very slowly on Macs, possibly due to the OS throttling any job created by cron. The recommended alternative to cron is the Mac-specific launchd; launchd-based jobs run at the same speed as manually-kicked-off jobs.
+
+The launchd configuration that creates the nightly test job is in `/Library/LaunchDaemons/billsacks.RunESMFTesting.plist`, with ownership `root:wheel` and the following contents:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>billsacks.RunESMFTesting</string>
+    <key>UserName</key>
+    <string>sacks</string>
+    <key>Program</key>
+    <string>/usr/local/esmf/esmf-testing/esmf-test-scripts/runscripts/run_esmf_tests_fairy.sh</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+      <key>Hour</key>
+      <integer>19</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/esmf/esmf-testing/billsacks.RunESMFTesting.stdout</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/esmf/esmf-testing/billsacks.RunESMFTesting.stderr</string>
+  </dict>
+</plist>
+```
+
+Note that, when changing this plist file, you need to reload it with:
+```
+sudo launchctl unload /Library/LaunchDaemons/billsacks.RunESMFTesting.plist
+sudo launchctl load /Library/LaunchDaemons/billsacks.RunESMFTesting.plist
+```
+
+One minor issue with launchd-based jobs is that, by default, as soon as the parent process finishes, launchd kills all child processes. This is a problem for the ESMF test scripts, which spawn child processes to handle artifact collection after the main jobs finish. We handle this issue by setting `wait_to_collect: True` in the fairy configuration. (It seems like an alternative solution could be to set `AbandonProcessGroup` to `true` in the plist file. If I understand the logic correctly, it's possible that this could speed things up, because I think `wait_to_collect` means that we wait to start each new test combo until the `collect_artifacts` step is done, rather than letting those two things happen in parallel. But `collect_artifacts` doesn't take too long, and it seems like the `AbandonProcessGroup` solution may risk leaving zombie processes in some circumstances.)
+
 ## Testing notes
 
-As of 2025-08-14, at least some tests are running slowly with mpich (both with gcc+gfortran and with clang+gfortran). This leads to failures in ESMF_ArrayRedistPerfUTest.F90 (which I will probably resolve by turning off performance tests on these combos), as well as just generally slow test turnaround (something like 90 minutes instead of 30; this shows up even as very slow test times for ESMPy tests with 6 or 8 processors).
+As of 2025-08-14, at least some tests are running slowly with mpich (both with gcc+gfortran and with clang+gfortran). This leads to failures in ESMF_ArrayRedistPerfUTest.F90 (which we could resolve by turning off performance tests on these combos), as well as just generally slow test turnaround (something like 90 minutes instead of 30; this shows up even as very slow test times for ESMPy tests with 6 or 8 processors).
+
+In addition, ESMF_TraceMPIUTest is sometimes failing for gcc+gfortran with mpich (see https://github.com/esmf-org/esmf/issues/78).
