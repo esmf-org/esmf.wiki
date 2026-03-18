@@ -20,6 +20,11 @@
   - [Establishing the environment for a given set of tests: configuration-based method with a kludge](#establishing-the-environment-for-a-given-set-of-tests-configuration-based-method-with-a-kludge)
 - [Setting up nightly test jobs](#setting-up-nightly-test-jobs)
 - [Testing notes](#testing-notes)
+- [Adding LLVM/Flang](#adding-llvmflang)
+  - [Updating spack for this work](#updating-spack-for-this-work)
+  - [Installing llvm spack package](#installing-llvm-spack-package)
+  - [Installing openmpi](#installing-openmpi)
+  - [Installing NetCDF](#installing-netcdf-1)
 
 ## Overview
 cgdm-fairy is an M1-based Mac that the ESMF team set up August, 2025 (work mainly done by Bill Sacks). It is set up with spack to facilitate testing multiple compilers and MPI libraries.
@@ -400,3 +405,95 @@ One minor issue with launchd-based jobs is that, by default, as soon as the pare
 As of 2025-08-14, at least some tests are running slowly with mpich (both with gcc+gfortran and with clang+gfortran). This leads to failures in ESMF_ArrayRedistPerfUTest.F90 (which we could resolve by turning off performance tests on these combos), as well as just generally slow test turnaround (something like 90 minutes instead of 30; this shows up even as very slow test times for ESMPy tests with 6 or 8 processors).
 
 In addition, ESMF_TraceMPIUTest is sometimes failing for gcc+gfortran with mpich (see https://github.com/esmf-org/esmf/issues/78).
+
+## Adding LLVM/Flang
+
+### Updating spack for this work
+This addition of LLVM/Flang was done in March, 2026. We need a new version of the spack packages to get the latest LLVM. I'm not sure if we need a new version of spack, but I'm going to get one:
+
+```
+cd /usr/local/esmf/spack
+git pull
+```
+
+Before, we were on `develop-2025-07-06-174-gb821076ad7`. After, we're on `develop-2026-03-08-18-g9922e0216e`.
+
+And then:
+
+```
+spack repo update
+```
+
+### Installing llvm spack package
+I'm installing both clang and flang:
+```
+spack install -j4 llvm+flang
+```
+
+Then:
+```
+spack load llvm
+spack compiler find
+```
+
+### Installing openmpi
+I had issues installing both mpich and openmpi. I gave up on mpich but got openmpi working with some changes.
+
+I first forked openmpi and made a branch that fixes the issue: see https://github.com/open-mpi/ompi/pull/13772.
+
+I then made a custom spack repo to hold the changes that I need:
+```
+spack repo create ~/my_spack_projects myrepo
+spack repo add /Users/sacks/my_spack_projects/spack_repo/myrepo
+mkdir /Users/sacks/my_spack_projects/spack_repo/myrepo/packages/openmpi
+cp -R $(spack location -p openmpi)/* /Users/sacks/my_spack_projects/spack_repo/myrepo/packages/openmpi
+```
+
+I then introduced the following changes in the openmpi package.py there:
+```diff
+--- package.py	2026-03-17 07:08:54
++++ /Users/sacks/my_spack_projects/spack_repo/myrepo/packages/openmpi/package.py	2026-03-17 07:03:39
+@@ -75,6 +75,13 @@
+
+     version("main", branch="main", submodules=True)
+
++    version(
++        "5.0.10-flang-fix",
++        git="https://github.com/billsacks/ompi.git",
++        commit="7afcd4a752d4c00901d577264e39b793f9a7ed96",
++        submodules=True
++    )
++
+     # Current
+     version(
+         "5.0.10", sha256="0acecc4fc218e5debdbcb8a41d182c6b0f1d29393015ed763b2a91d5d7374cc6"
+@@ -1137,6 +1144,13 @@
+         if spec.satisfies("+two_level_namespace platform=darwin"):
+             filter_file(r"-flat_namespace", "-commons,use_dylibs", "configure")
+
++    @when("@5.0.10-flang-fix")
++    def autoreconf(self, spec, prefix):
++        perl = which("perl", required=True)
++        perl("autogen.pl")
++        if spec.satisfies("+two_level_namespace platform=darwin"):
++            filter_file(r"-flat_namespace", "-commons,use_dylibs", "configure")
++
+     @when("@5.0.0:5.0.1")
+     def autoreconf(self, spec, prefix):
+         perl = which("perl", required=True)
+```
+
+And then did:
+```
+spack install -j4 openmpi@5.0.10-flang-fix %c,cxx,fortran=llvm
+```
+
+### Installing NetCDF
+As noted above for the gcc build, I explicitly asked for versions of mpi library dependencies that were built using llvm, though I'm not sure if that was needed. As for gcc above, note that these built hdf5 and netcdf using llvm, but reused other dependencies that had already been built using clang-gfortran. Note that I removed the 'cxx' from the netcdf-fortran languages (in contrast to earlier installs), because when I included it (`netcdf-fortran%c,cxx,fortran=llvm`) I got, "netcdf-fortran cannot have a dependency on cxx".
+```
+spack install -j4 netcdf-c%c,cxx=llvm ^openmpi@5.0.10-flang-fix%c,cxx,fortran=llvm
+spack install -j4 netcdf-fortran%c,fortran=llvm ^netcdf-c%c,cxx=llvm ^openmpi@5.0.10-flang-fix%c,cxx,fortran=llvm
+
+spack install -j4 netcdf-c~mpi %c,cxx=llvm ^hdf5~mpi %c,cxx=llvm
+spack install -j4 netcdf-fortran %c,fortran=llvm ^netcdf-c~mpi %c,cxx=llvm ^hdf5~mpi %c,cxx=llvm
+```
