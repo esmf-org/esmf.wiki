@@ -1,4 +1,5 @@
 - [Overview](#overview)
+- [Important notes](#important-notes)
 - [Initial setup of a directory for installation](#initial-setup-of-a-directory-for-installation)
 - [Installing spack](#installing-spack)
 - [Installing software with spack](#installing-software-with-spack)
@@ -25,6 +26,12 @@
   - [Installing llvm spack package](#installing-llvm-spack-package)
   - [Installing openmpi](#installing-openmpi)
   - [Installing NetCDF](#installing-netcdf-1)
+- [Adding NAG](#adding-nag)
+  - [Introductory notes](#introductory-notes)
+  - [Spack version used for this](#spack-version-used-for-this)
+  - [Installing the NAG compiler](#installing-the-nag-compiler)
+  - [Installing openmpi](#installing-openmpi-1)
+  - [Installing NetCDF](#installing-netcdf-2)
 
 ## Overview
 cgdm-fairy is an M1-based Mac that the ESMF team set up August, 2025 (work mainly done by Bill Sacks). It is set up with spack to facilitate testing multiple compilers and MPI libraries.
@@ -34,6 +41,10 @@ This wiki page documents how this machine was set up.
 The starting point for this was something close to a fresh machine. The Apple developer tools were installed, and the NAG compiler was installed (in /opt/NAG, and /usr/local/bin/nagfor; we are not yet leveraging this compiler), but there was nothing installed with either Homebrew or MacPorts.
 
 We have not gotten modules working in a satisfactory way yet. The process we used on [[cgdm-hearhear]] no longer works, at least for the creation of hierarchical modules with lmod, because of changes in how spack handles mixed compiler toolchains (e.g., clang+gfortran) starting with spack v1.0.0. (See also https://github.com/spack/spack/discussions/51027.) So, for now at least, for ESMF testing, we are loading the appropriate environments using `spack load` commands rather than relying on `module load` commands.
+
+## Important notes
+
+To add LLVM/Flang and NAG, I needed to introduce a local copy of a couple of spack packages, in `/Users/sacks/my_spack_projects`. See below for specific notes on what I put there. I think this means that, if we update the spack repos, we'll need to update these local versions as well if we want the latest versions of OpenMPI and netcdf-fortran. (Or we may be able to get rid of these local packages, if the necessary changes have been made upstream.)
 
 ## Initial setup of a directory for installation
 ```
@@ -496,4 +507,189 @@ spack install -j4 netcdf-fortran%c,fortran=llvm ^netcdf-c%c,cxx=llvm ^openmpi@5.
 
 spack install -j4 netcdf-c~mpi %c,cxx=llvm ^hdf5~mpi %c,cxx=llvm
 spack install -j4 netcdf-fortran %c,fortran=llvm ^netcdf-c~mpi %c,cxx=llvm ^hdf5~mpi %c,cxx=llvm
+```
+
+## Adding NAG
+
+### Introductory notes
+
+We'll use apple-clang as the C/C++ compiler and NAG as the Fortran compiler.
+
+### Spack version used for this
+
+As for the LLVM work, this used `develop-2026-03-08-18-g9922e0216e` along with a recently-run `spack repo update`.
+
+### Installing the NAG compiler
+
+The NAG compiler was already installed in `/usr/local/bin/nagfor` (along with a license), but I wanted to get a more recent version. The spack installation didn't work, so I obtained the latest version (7.2.7244) directly from NAG's downloads:
+
+```
+curl -O -L https://support.nag.com/downloads/impl/npma872na_macarm64.dmg
+hdiutil attach npma872na_macarm64.dmg
+```
+
+Then, from the mounted volume, ran:
+
+```
+sudo ./INSTALL.sh
+```
+
+I then removed the NAG section from `/usr/local/esmf/.spack/packages.yaml` and reran
+
+```
+spack compiler find
+```
+
+### Installing openmpi
+I had issues installing both mpich and openmpi. I gave up on mpich (which I think hit the same error that I got with llvm) but got openmpi working with the changes in https://github.com/spack/spack-packages/pull/2221.
+
+Building on top of the changes I had made to the openmpi package for llvm (noted above), this led to the following full diffs in the openmpi package.py (note that the changes for 5.0.10-flang-fix weren't needed for this NAG build, but I left these earlier changes in place):
+
+```diff
+--- spack-packages/repos/spack_repo/builtin/packages/openmpi/package.py	2026-03-17 07:08:54
++++ my_spack_projects/spack_repo/myrepo/packages/openmpi/package.py	2026-03-18 18:28:13
+@@ -75,6 +75,13 @@
+
+     version("main", branch="main", submodules=True)
+
++    version(
++        "5.0.10-flang-fix",
++        git="https://github.com/billsacks/ompi.git",
++        commit="7afcd4a752d4c00901d577264e39b793f9a7ed96",
++        submodules=True
++    )
++
+     # Current
+     version(
+         "5.0.10", sha256="0acecc4fc218e5debdbcb8a41d182c6b0f1d29393015ed763b2a91d5d7374cc6"
+@@ -818,6 +825,10 @@
+     # May be able to get working for LLVM 18/19 using FC=flang-new
+     conflicts("%fortran=clang %llvm@:19")
+
++    # Open MPI 5.0.8 has a bug with NAG Fortran
++    # https://github.com/open-mpi/ompi/issues/13380
++    conflicts("%fortran=nag", when="@5.0.8:", msg="Open MPI 5.0.8 has a bug with the NAG compiler")
++
+     filter_compiler_wrappers("openmpi/*-wrapper-data*", relative_root="share")
+
+     extra_install_tests = "examples"
+@@ -994,6 +1005,11 @@
+
+         return find_libraries(libraries, root=self.prefix, shared=True, recursive=True)
+
++    def setup_build_environment(self, env: EnvironmentModifications) -> None:
++        # We need to unset MACOSX_DEPLOYMENT_TARGET on macOS if building with NAG Fortran
++        if self.spec.satisfies("platform=darwin") and self.spec.satisfies("%fortran=nag"):
++            env.unset("MACOSX_DEPLOYMENT_TARGET")
++
+     def setup_run_environment(self, env: EnvironmentModifications) -> None:
+         # Because MPI is both a runtime and a compiler, we have to setup the
+         # compiler components as part of the run environment.
+@@ -1137,6 +1153,13 @@
+         if spec.satisfies("+two_level_namespace platform=darwin"):
+             filter_file(r"-flat_namespace", "-commons,use_dylibs", "configure")
+
++    @when("@5.0.10-flang-fix")
++    def autoreconf(self, spec, prefix):
++        perl = which("perl", required=True)
++        perl("autogen.pl")
++        if spec.satisfies("+two_level_namespace platform=darwin"):
++            filter_file(r"-flat_namespace", "-commons,use_dylibs", "configure")
++
+     @when("@5.0.0:5.0.1")
+     def autoreconf(self, spec, prefix):
+         perl = which("perl", required=True)
+```
+
+With these changes, I ran:
+
+```
+spack install -j4 openmpi %c,cxx=apple-clang %fortran=nag
+```
+
+This installed v5.0.7, which is apparently the latest version of openmpi that works with NAG.
+
+### Installing NetCDF
+I ran into some problems building the netcdf-fortran library with NAG. I resolved these by introducing a modified spack package for netcdf-fortran, similarly to what I did for openmpi above.
+
+I started by copying the contents of `~/spack-packages/repos/spack_repo/builtin/packages/netcdf_fortran` to `~/my_spack_projects/spack_repo/myrepo/packages/netcdf_fortran`. I introduced these diffs:
+
+```diff
+diff -u spack-packages/repos/spack_repo/builtin/packages/netcdf_fortran/package.py my_spack_projects/spack_repo/myrepo/packages/netcdf_fortran/package.py
+--- spack-packages/repos/spack_repo/builtin/packages/netcdf_fortran/package.py	2026-03-17 07:08:54
++++ my_spack_projects/spack_repo/myrepo/packages/netcdf_fortran/package.py	2026-03-23 08:05:28
+@@ -4,6 +4,7 @@
+
+ import glob
+ import os
++import sys
+ from shutil import Error, copyfile
+
+ from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
+@@ -53,6 +54,9 @@
+         depends_on("mpi", when="^netcdf-c+parallel-netcdf")
+         depends_on("mpi", when="^hdf5+mpi~shared")
+
++    # It's safe to apply this patch always
++    patch("nag_linking.patch")
++
+     # Enable 'make check' for NAG, which is too strict.
+     patch("nag_testing.patch", when="@4.4.5%nag")
+
+@@ -79,7 +83,12 @@
+                 flags.append(self.compiler.cc_pic_flag)
+         elif name == "fflags":
+             if "+pic" in self.spec:
+-                flags.append(self.compiler.f77_pic_flag)
++                if self.spec.satisfies("%fortran=nag"):
++                    # NAG uses -PIC, but the f77_pic_flag is incorrectly still set to the more common -fPIC.
++                    # I can't figure out how to get that set correctly in a proper way, so I'm just setting it manually here.
++                    flags.append("-PIC")
++                else:
++                    flags.append(self.compiler.f77_pic_flag)
+             if self.spec.satisfies("%fortran=gcc@10:"):
+                 # https://github.com/Unidata/netcdf-fortran/issues/212
+                 flags.append("-fallow-argument-mismatch")
+@@ -91,6 +100,12 @@
+                 # The following flag forces the compiler to produce module
+                 # files with lowercase names.
+                 flags.append("-ef")
++            elif self.spec.satisfies("%fortran=nag"):
++                if sys.platform == "darwin":
++                    # The MacOS file system is case-insensitive. NAG therefore treats .F90 files as .f90 files,
++                    # and so doesn't run them through its preprocessor (fpp). So add -fpp to force NAG to run
++                    # the preprocessor on all Fortran files.
++                    flags.append("-fpp")
+
+         # Note that cflags and fflags should be added by the compiler wrapper
+         # and not on the command line to avoid overriding the default
+```
+
+where `nag_linking.patch` is a new file with these contents:
+
+```diff
+--- a/ltmain.sh	2026-03-22 18:16:35
++++ b/ltmain.sh	2026-03-22 18:17:08
+@@ -9360,7 +9360,8 @@
+ 	  xlcverstring="$wl-compatibility_version $wl$minor_current $wl-current_version $wl$minor_current.$revision"
+ 	  verstring="-compatibility_version $minor_current -current_version $minor_current.$revision"
+           # On Darwin other compilers
+-          case $CC in
++          func_cc_basename "$CC"
++          case $func_cc_basename_result in
+               nagfor*)
+                   verstring="$wl-compatibility_version $wl$minor_current $wl-current_version $wl$minor_current.$revision"
+                   ;;
+```
+
+As noted above for other builds, I explicitly asked for versions of mpi library dependencies that were built using nag, though I'm not sure if that was needed. Note that these led to rebuilding hdf5 and netcdf, but reused other dependencies that had already been built using clang-gfortran.
+
+The installation of netcdf-c without mpi was probably unnecessary because we probably could have reused an earlier build of this (since it is independent of the Fortran compiler) but I rebuilt it for consistency; note that it led to a build of 4.9.3 whereas the previous build was 4.9.2.
+
+```
+spack install -j4 netcdf-c%c,cxx=apple-clang ^openmpi%c,cxx=apple-clang%fortran=nag
+spack install -j4 netcdf-fortran%c=apple-clang%fortran=nag ^netcdf-c%c,cxx=apple-clang ^openmpi%c,cxx=apple-clang%fortran=nag
+
+spack install -j4 netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
+spack install -j4 netcdf-fortran %c=apple-clang%fortran=nag ^netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
 ```
