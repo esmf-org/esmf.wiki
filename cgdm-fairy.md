@@ -44,6 +44,14 @@ We have not gotten modules working in a satisfactory way yet. The process we use
 
 ## Important notes
 
+To use the software here, you will need the following in your .bashrc or similar:
+
+```bash
+. /usr/local/esmf/spack/share/spack/setup-env.sh
+# Put spack configuration settings in a shared location instead of in my home directory
+export SPACK_USER_CONFIG_PATH=/usr/local/esmf/.spack
+```
+
 To add LLVM/Flang and NAG, I needed to introduce a local copy of a couple of spack packages, in `/Users/sacks/my_spack_projects`. See below for specific notes on what I put there. I think this means that, if we update the spack repos, we'll need to update these local versions as well if we want the latest versions of OpenMPI and netcdf-fortran. (Or we may be able to get rid of these local packages, if the necessary changes have been made upstream.)
 
 ## Initial setup of a directory for installation
