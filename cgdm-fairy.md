@@ -34,6 +34,7 @@
   - [Installing the NAG compiler](#installing-the-nag-compiler)
   - [Installing openmpi](#installing-openmpi-1)
   - [Installing NetCDF](#installing-netcdf-2)
+  - [Adding a configuration with gcc as the C/C++ compiler](#adding-a-configuration-with-gcc-as-the-cc-compiler)
 
 ## Overview
 cgdm-fairy is an M1-based Mac that the ESMF team set up August, 2025 (work mainly done by Bill Sacks). It is set up with spack to facilitate testing multiple compilers and MPI libraries.
@@ -527,7 +528,7 @@ spack install -j4 netcdf-fortran %c,fortran=llvm ^netcdf-c~mpi %c,cxx=llvm ^hdf5
 
 ### Introductory notes
 
-We'll use apple-clang as the C/C++ compiler and NAG as the Fortran compiler.
+We started by using apple-clang as the C/C++ compiler and NAG as the Fortran compiler. We later added a configuration with gcc as the C/C++ compiler (see a separate section for what was done for that later addition).
 
 ### Spack version used for this
 
@@ -706,4 +707,24 @@ spack install -j4 netcdf-fortran%c=apple-clang%fortran=nag ^netcdf-c%c,cxx=apple
 
 spack install -j4 netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
 spack install -j4 netcdf-fortran %c=apple-clang%fortran=nag ^netcdf-c~mpi %c,cxx=apple-clang ^hdf5~mpi %c,cxx=apple-clang
+```
+
+### Adding a configuration with gcc as the C/C++ compiler
+
+Installing openmpi (note that this used the changes noted above for the openmpi spack package):
+
+```
+spack install -j4 openmpi %c,cxx=gcc %fortran=nag
+```
+
+(As before, this installed v5.0.7.)
+
+Then installing netcdf (again, using the changes noted above for the netcdf spack package) (as before, these rebuilt hdf5 and netcdf but reused other dependencies):
+
+```
+spack install -j4 netcdf-c%c,cxx=gcc ^openmpi%c,cxx=gcc%fortran=nag
+spack install -j4 netcdf-fortran%c=gcc%fortran=nag ^netcdf-c%c,cxx=gcc ^openmpi%c,cxx=gcc%fortran=nag
+
+spack install -j4 netcdf-c~mpi %c,cxx=gcc ^hdf5~mpi %c,cxx=gcc
+spack install -j4 netcdf-fortran %c=gcc%fortran=nag ^netcdf-c~mpi %c,cxx=gcc ^hdf5~mpi %c,cxx=gcc
 ```
